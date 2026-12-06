@@ -1,0 +1,54 @@
+﻿@model AIProjectsFreelancingPlatform.Models.Payment
+
+@{
+    ViewData["Title"] = "Create Payment";
+}
+
+<div class="container mt-5">
+    <h2>Create Payment</h2>
+
+    <form asp-action="Create" method="post">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" asp-for="MilestoneId" />
+
+        <div class="mb-3">
+            <label class="form-label">Milestone ID</label>
+            <input asp-for="MilestoneId" class="form-control" readonly />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Payment Amount</label>
+            <input asp-for="Amount" class="form-control" readonly />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Payment Method</label>
+            <select asp-for="PaymentMethod" class="form-control" required>
+                <option value="">Select Payment Method</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Credit Card">Credit Card</option>
+                <option value="Debit Card">Debit Card</option>
+                <option value="Online Payment">Online Payment</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Transaction Reference</label>
+            <input asp-for="TransactionReference"
+                   class="form-control"
+                   placeholder="Enter transaction reference"
+                   required />
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Submit Payment
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+</div>

@@ -1,0 +1,66 @@
+﻿@model IEnumerable<AIProjectsFreelancingPlatform.Models.Notification>
+
+@{
+    ViewData["Title"] = "My Notifications";
+}
+
+<div class="container py-5">
+
+    <h2 class="mb-4">🔔 My Notifications</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            You don't have any notifications yet.
+        </div>
+    }
+    else
+    {
+        @foreach (var notification in Model)
+        {
+            <div class="card mb-3 shadow-sm">
+                <div class="card-body">
+
+                    <h5>
+                        @(notification.NotificationType ?? "Notification")
+                    </h5>
+
+                    <p>
+                        @notification.Message
+                    </p>
+
+                    <small class="text-muted">
+                        @(notification.CreatedAt?.ToString("dd MMM yyyy hh:mm tt")
+                            ?? "Date unavailable")
+                    </small>
+
+                    @if (notification.IsRead == true)
+                    {
+                        <span class="badge bg-success ms-2">Read</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark ms-2">Unread</span>
+
+                        <form asp-controller="Notification"
+                              asp-action="MarkAsRead"
+                              method="post"
+                              class="mt-2">
+
+                            <input type="hidden"
+                                   name="id"
+                                   value="@notification.NotificationId" />
+
+                            <button type="submit"
+                                    class="btn btn-sm btn-primary">
+                                Mark as Read
+                            </button>
+                        </form>
+                    }
+
+                </div>
+            </div>
+        }
+    }
+
+</div>

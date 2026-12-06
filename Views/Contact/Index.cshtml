@@ -1,0 +1,275 @@
+﻿@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<style>
+    .contact-page {
+        padding: 70px 0;
+        min-height: 85vh;
+        color: white;
+    }
+
+    .contact-heading {
+        text-align: center;
+        margin-bottom: 55px;
+    }
+
+        .contact-heading h1 {
+            font-size: 48px;
+            font-weight: 800;
+            color: #ffffff;
+            text-shadow: 0 0 20px rgba(0, 200, 255, 0.4);
+        }
+
+            .contact-heading h1 span {
+                background: linear-gradient(90deg, #00d4ff, #a855f7);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+
+        .contact-heading p {
+            color: #d1d5f5;
+            font-size: 19px;
+            margin-top: 18px;
+        }
+
+    .contact-card {
+        height: 100%;
+        padding: 35px 28px;
+        border-radius: 22px;
+        background: linear-gradient(145deg, #17264a, #10152f);
+        border: 1px solid rgba(125, 120, 255, 0.3);
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+        transition: all 0.4s ease;
+    }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            border-color: #00d4ff;
+            box-shadow: 0 15px 40px rgba(0, 200, 255, 0.2);
+        }
+
+    .contact-icon {
+        width: 65px;
+        height: 65px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 18px;
+        font-size: 30px;
+        margin-bottom: 25px;
+        background: linear-gradient(135deg, #00bfff, #7255ff);
+        box-shadow: 0 5px 20px rgba(0, 190, 255, 0.25);
+    }
+
+    .contact-card h4 {
+        color: #ffffff;
+        font-size: 23px;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .contact-card p {
+        color: #d1d5e8;
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    .contact-card a {
+        color: #00d4ff;
+        text-decoration: none;
+        font-weight: 600;
+        word-break: break-word;
+    }
+
+        .contact-card a:hover {
+            color: #b68cff;
+            text-decoration: underline;
+        }
+
+    .contact-message {
+        margin-top: 45px;
+        padding: 45px 30px;
+        text-align: center;
+        border-radius: 25px;
+        background: linear-gradient(120deg, #202b61, #42236f, #17264a);
+        border: 1px solid rgba(160, 130, 255, 0.4);
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+    }
+
+        .contact-message h2 {
+            color: white;
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .contact-message p {
+            color: #e0e7ff;
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 750px;
+            margin: auto;
+        }
+
+    .contact-button {
+        display: inline-block;
+        margin-top: 25px;
+        padding: 13px 32px;
+        border-radius: 30px;
+        background: linear-gradient(90deg, #00bfff, #8055ff);
+        color: white !important;
+        font-size: 16px;
+        font-weight: 700;
+        text-decoration: none !important;
+        box-shadow: 0 5px 20px rgba(0, 190, 255, 0.3);
+        transition: all 0.3s ease;
+    }
+
+        .contact-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(130, 85, 255, 0.5);
+            color: white !important;
+        }
+
+    .contact-card,
+    .contact-message {
+        animation: contactAppear 0.8s ease both;
+    }
+
+    @@keyframes contactAppear {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .contact-heading h1 {
+            font-size: 36px;
+        }
+
+        .contact-heading p {
+            font-size: 16px;
+        }
+
+        .contact-message h2 {
+            font-size: 26px;
+        }
+
+        .contact-page {
+            padding: 45px 0;
+        }
+    }
+</style>
+
+<div class="container contact-page">
+
+    <!-- Heading -->
+    <div class="contact-heading">
+        <h1>Contact <span>Us</span></h1>
+
+        <p>
+            Have questions or need assistance?
+            We are always happy to help you!
+        </p>
+    </div>
+
+    <!-- Contact Cards -->
+    <div class="row g-4 justify-content-center">
+
+        <!-- Platform -->
+        <div class="col-md-4">
+            <div class="contact-card">
+                <div class="contact-icon">
+                    🤖
+                </div>
+
+                <h4>Our Platform</h4>
+
+                <p>
+                    AI Projects & Services
+                </p>
+
+                <p>
+                    Explore AI projects, discover professional
+                    services and connect with talented freelancers.
+                </p>
+            </div>
+        </div>
+
+        <!-- Email -->
+        <div class="col-md-4">
+            <div class="contact-card">
+                <div class="contact-icon">
+                    📧
+                </div>
+
+                <h4>Email Us</h4>
+
+                <p>
+                    Have questions about our platform?
+                    Send us an email.
+                </p>
+
+                <p>
+                    <a href="mailto:support@aiprojects.com">
+                        support@aiprojects.com
+                    </a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Location -->
+        <div class="col-md-4">
+            <div class="contact-card">
+                <div class="contact-icon">
+                    🌍
+                </div>
+
+                <h4>Our Location</h4>
+
+                <p>
+                    We are based in:
+                </p>
+
+                <p>
+                    <strong style="color: #00d4ff;">
+                        Sri Lanka
+                    </strong>
+                </p>
+
+                <p>
+                    Connecting AI professionals and clients
+                    through one platform.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom Section -->
+    <div class="contact-message">
+
+        <h2>Let's Connect & Build Something Amazing!</h2>
+
+        <p>
+            Whether you are looking for AI project solutions,
+            professional services, or want to join our freelancer
+            community, we are here to support you.
+            Feel free to contact us anytime.
+        </p>
+
+        <a href="mailto:support@aiprojects.com"
+           class="contact-button">
+            ✉ Get in Touch
+        </a>
+
+    </div>
+
+</div>

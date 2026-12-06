@@ -1,0 +1,196 @@
+﻿@model AIProjectsFreelancingPlatform.ViewModels.PostProjectViewModel
+
+@{
+    ViewData["Title"] = "Post New Project";
+
+    var categories = ViewBag.Categories as
+        List<AIProjectsFreelancingPlatform.Models.Category>
+        ?? new List<AIProjectsFreelancingPlatform.Models.Category>();
+}
+
+<div class="container mt-5 mb-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="card shadow p-4">
+
+                <h2 class="text-center mb-2">
+                    Post a New Project
+                </h2>
+
+                <p class="text-center text-muted mb-4">
+                    Provide your project details to find the right freelancer.
+                </p>
+
+                <form asp-controller="Client"
+                      asp-action="PostProject"
+                      method="post">
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger mb-3">
+                    </div>
+
+                    <!-- PROJECT DESCRIPTION -->
+
+                    <div class="mb-3">
+
+                        <label asp-for="Description"
+                               class="form-label">
+                            Project Description
+                        </label>
+
+                        <textarea asp-for="Description"
+                                  class="form-control"
+                                  rows="5"
+                                  placeholder="Describe your project requirements">
+                        </textarea>
+
+                        <span asp-validation-for="Description"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+
+                    <!-- PROJECT CATEGORY -->
+
+                    <div class="mb-3">
+
+                        <label asp-for="CategoryId"
+                               class="form-label">
+                            Project Category
+                        </label>
+
+                        <select asp-for="CategoryId"
+                                class="form-select">
+
+                            <option value="">
+                                Select a category
+                            </option>
+
+                            @foreach (var category in categories)
+                            {
+                                <option value="@category.CategoryId">
+                                    @category.CategoryName
+                                </option>
+                            }
+
+                        </select>
+
+                        <span asp-validation-for="CategoryId"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+
+                    <!-- PAYMENT TYPE -->
+
+                    <div class="mb-3">
+
+                        <label asp-for="PaymentType"
+                               class="form-label">
+                            Payment Type
+                        </label>
+
+                        <select asp-for="PaymentType"
+                                class="form-select">
+
+                            <option value="">
+                                Select payment type
+                            </option>
+
+                            <option value="Fixed Price">
+                                Fixed Price
+                            </option>
+
+                            <option value="Hourly">
+                                Hourly
+                            </option>
+
+                        </select>
+
+                        <span asp-validation-for="PaymentType"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+
+                    <!-- PROJECT BUDGET -->
+
+                    <div class="mb-3">
+
+                        <label asp-for="Budget"
+                               class="form-label">
+                            Budget (Rs.)
+                        </label>
+
+                        <input asp-for="Budget"
+                               type="number"
+                               step="0.01"
+                               min="1"
+                               class="form-control"
+                               placeholder="Enter your budget" />
+
+                        <span asp-validation-for="Budget"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+
+                    <!-- DEADLINE -->
+
+                    <div class="mb-4">
+
+                        <label asp-for="Deadline"
+                               class="form-label">
+                            Deadline
+                        </label>
+
+                        <input asp-for="Deadline"
+                               type="date"
+                               class="form-control" />
+
+                        <span asp-validation-for="Deadline"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+
+                    <!-- SUBMIT BUTTON -->
+
+                    <button type="submit"
+                            class="btn btn-primary w-100">
+
+                        Submit Project
+
+                    </button>
+
+                </form>
+
+
+                <!-- BACK TO DASHBOARD -->
+
+                <div class="text-center mt-3">
+
+                    <a asp-controller="Client"
+                       asp-action="Index">
+
+                        Back to Dashboard
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

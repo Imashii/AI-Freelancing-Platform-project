@@ -1,0 +1,532 @@
+﻿@{
+    ViewData["Title"] = "Freelancers";
+
+    var freelancers = new[]
+    {
+        new { Id = 1, Name = "Alex Johnson", Initials = "AJ", Role = "Machine Learning Developer", Description = "Experienced in Python and Machine Learning.", Experience = "3 Years", Rate = "$25/hr", Skills = "Python • ML • Data Science" },
+        new { Id = 2, Name = "Sarah Williams", Initials = "SW", Role = "AI Chatbot Developer", Description = "Specialized in chatbot development and NLP.", Experience = "2 Years", Rate = "$20/hr", Skills = "Python • NLP • Chatbots" },
+        new { Id = 3, Name = "David Brown", Initials = "DB", Role = "Computer Vision Engineer", Description = "Skilled in image recognition and computer vision.", Experience = "4 Years", Rate = "$30/hr", Skills = "Python • OpenCV • AI" },
+        new { Id = 4, Name = "Emily Davis", Initials = "ED", Role = "Data Scientist", Description = "Experienced in data analysis and predictive modelling.", Experience = "3 Years", Rate = "$25/hr", Skills = "SQL • Python • Analytics" },
+        new { Id = 5, Name = "Michael Wilson", Initials = "MW", Role = "AI Developer", Description = "Develops intelligent AI applications.", Experience = "5 Years", Rate = "$35/hr", Skills = "C# • Python • AI" },
+        new { Id = 6, Name = "Sophia Taylor", Initials = "ST", Role = "Python Developer", Description = "Specialized in Python programming and automation.", Experience = "2 Years", Rate = "$20/hr", Skills = "Python • Django • Automation" },
+        new { Id = 7, Name = "James Anderson", Initials = "JA", Role = "Deep Learning Engineer", Description = "Works with neural networks and deep learning.", Experience = "4 Years", Rate = "$30/hr", Skills = "Python • TensorFlow • DL" },
+        new { Id = 8, Name = "Olivia Martin", Initials = "OM", Role = "Data Analyst", Description = "Experienced in data visualization and analytics.", Experience = "3 Years", Rate = "$25/hr", Skills = "Excel • SQL • Power BI" },
+        new { Id = 9, Name = "Daniel Thomas", Initials = "DT", Role = "NLP Developer", Description = "Specialized in Natural Language Processing.", Experience = "2 Years", Rate = "$22/hr", Skills = "Python • NLP • ML" },
+        new { Id = 10, Name = "Emma Garcia", Initials = "EG", Role = "AI Researcher", Description = "Interested in developing innovative AI solutions.", Experience = "5 Years", Rate = "$35/hr", Skills = "AI • Research • DL" }
+    };
+
+    var profileColors = new[]
+    {
+        new { Accent = "#51d9ff", Glow = "#00bfff", IconBg = "rgba(0,191,255,0.15)", Button = "linear-gradient(90deg,#087cf0,#36c8ff)" },
+        new { Accent = "#c49aff", Glow = "#9b59ff", IconBg = "rgba(155,89,255,0.15)", Button = "linear-gradient(90deg,#7939d9,#b46bff)" },
+        new { Accent = "#62f5bd", Glow = "#00e6a0", IconBg = "rgba(0,230,160,0.15)", Button = "linear-gradient(90deg,#079b77,#38d9a2)" },
+        new { Accent = "#ffb86b", Glow = "#ff8c42", IconBg = "rgba(255,140,66,0.15)", Button = "linear-gradient(90deg,#ed7b20,#ffb347)" },
+        new { Accent = "#ff91c8", Glow = "#ff4fa3", IconBg = "rgba(255,79,163,0.15)", Button = "linear-gradient(90deg,#d63384,#ff69b4)" },
+        new { Accent = "#77aaff", Glow = "#397bff", IconBg = "rgba(57,123,255,0.15)", Button = "linear-gradient(90deg,#2864d8,#5595ff)" },
+        new { Accent = "#ffe16b", Glow = "#ffc400", IconBg = "rgba(255,196,0,0.15)", Button = "linear-gradient(90deg,#d6a500,#f5d547)" },
+        new { Accent = "#9bff9b", Glow = "#36d936", IconBg = "rgba(54,217,54,0.15)", Button = "linear-gradient(90deg,#269b48,#61d982)" },
+        new { Accent = "#ff9b9b", Glow = "#ff4545", IconBg = "rgba(255,69,69,0.15)", Button = "linear-gradient(90deg,#d93636,#ff7777)" },
+        new { Accent = "#d0a6ff", Glow = "#a855f7", IconBg = "rgba(168,85,247,0.15)", Button = "linear-gradient(90deg,#8338ec,#b47aff)" }
+    };
+}
+
+<style>
+
+    html, body {
+        background: linear-gradient(135deg, #080d27, #111b3d, #21133f) !important;
+        min-height: 100%;
+    }
+
+    .freelancer-page {
+        min-height: 100vh;
+        padding: 65px 20px;
+        position: relative;
+        overflow: hidden;
+        background: radial-gradient(ellipse at 10% 15%, rgba(0,180,255,0.18), transparent 35%), radial-gradient(ellipse at 90% 40%, rgba(145,70,255,0.18), transparent 35%), radial-gradient(ellipse at 50% 95%, rgba(0,255,190,0.10), transparent 40%), linear-gradient(135deg, #080d25, #111b3d, #17113d);
+        background-size: 200% 200%;
+        animation: freelancerBackground 15s ease infinite;
+        color: white;
+    }
+
+    @@keyframes freelancerBackground {
+        0% {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+
+    /* Hero Section */
+
+    .freelancer-hero {
+        position: relative;
+        overflow: hidden;
+        padding: 65px 25px;
+        border-radius: 25px;
+        text-align: center;
+        margin-bottom: 65px;
+        background: linear-gradient( 135deg, rgba(30,75,145,0.75), rgba(91,45,155,0.75), rgba(20,110,150,0.75) );
+        border: 1px solid rgba(120,190,255,0.3);
+        box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+    }
+
+        .freelancer-hero h1 {
+            font-size: clamp(35px, 5vw, 55px);
+            font-weight: 850;
+            color: white;
+            margin-bottom: 18px;
+        }
+
+        .freelancer-hero p {
+            color: #e0eaff;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+    .freelancer-count {
+        display: inline-block;
+        padding: 11px 25px;
+        margin-top: 20px;
+        border-radius: 30px;
+        color: white;
+        font-weight: 700;
+        background: rgba(255,255,255,0.13);
+        border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    /* Section Heading */
+
+    .freelancer-section-heading {
+        text-align: center;
+        margin-bottom: 45px;
+    }
+
+        .freelancer-section-heading h2 {
+            color: white;
+            font-size: 35px;
+            font-weight: 850;
+            margin-bottom: 12px;
+        }
+
+        .freelancer-section-heading p {
+            color: #cbd8ee;
+            font-size: 16px;
+        }
+
+    .freelancer-small-title {
+        color: #51d9ff;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 4px;
+        margin-bottom: 12px;
+    }
+
+    /* Freelancer Cards */
+
+    .freelancer-card {
+        height: 100%;
+        min-height: 425px;
+        border-radius: 23px;
+        overflow: hidden;
+        position: relative;
+        background: linear-gradient( 145deg, #172b50, #20204a, #182d48 );
+        border: 1px solid rgba(100,190,255,0.25);
+        box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+        transition: all 0.4s ease;
+    }
+
+        .freelancer-card::before {
+            content: "";
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            top: -55px;
+            right: -45px;
+            border-radius: 50%;
+            background: var(--profile-glow);
+            filter: blur(75px);
+            opacity: 0.18;
+            transition: opacity 0.4s ease;
+        }
+
+        .freelancer-card:hover {
+            transform: translateY(-13px);
+            border-color: var(--profile-accent);
+            box-shadow: 0 22px 45px rgba(0,0,0,0.4);
+        }
+
+            .freelancer-card:hover::before {
+                opacity: 0.4;
+            }
+
+        .freelancer-card .card-body {
+            padding: 32px 27px;
+            position: relative;
+            z-index: 1;
+        }
+
+    /* Profile Circle */
+
+    .profile-circle {
+        width: 90px;
+        height: 90px;
+        background: var(--profile-icon-bg);
+        border: 2px solid var(--profile-accent);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 29px;
+        font-weight: 850;
+        margin: 0 auto 25px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        transition: all 0.4s ease;
+    }
+
+    .freelancer-card:hover .profile-circle {
+        transform: scale(1.12) rotate(8deg);
+        box-shadow: 0 0 25px var(--profile-glow);
+    }
+
+    /* Text */
+
+    .freelancer-card h5 {
+        color: white !important;
+        font-size: 21px;
+        font-weight: 800;
+        margin-bottom: 12px;
+    }
+
+    .freelancer-role {
+        color: var(--profile-accent) !important;
+        font-weight: 750;
+        font-size: 14px;
+        margin-bottom: 18px;
+    }
+
+    .freelancer-description {
+        color: #e2eaf8 !important;
+        font-size: 15px;
+        line-height: 1.9;
+        min-height: 58px;
+    }
+
+    /* Skills */
+
+    .skill-badge {
+        display: inline-block;
+        background: var(--profile-icon-bg);
+        border: 1px solid rgba(130,190,255,0.25);
+        color: #dceaff !important;
+        padding: 9px 13px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 650;
+        line-height: 1.6;
+    }
+
+    .freelancer-card hr {
+        border-color: rgba(255,255,255,0.2);
+        opacity: 1;
+        margin: 22px 0;
+    }
+
+    /* Experience */
+
+    .experience-text {
+        color: #cbd8ee !important;
+        font-size: 14px;
+    }
+
+    .experience-value {
+        color: white !important;
+        font-size: 14px;
+    }
+
+    /* Rate */
+
+    .freelancer-rate {
+        font-size: 25px;
+        font-weight: 850;
+        color: #62f5bd !important;
+        margin-bottom: 20px;
+    }
+
+    /* Button */
+
+    .profile-button {
+        display: inline-block;
+        border: none;
+        border-radius: 30px;
+        padding: 12px;
+        font-size: 14px;
+        font-weight: 750;
+        color: white !important;
+        background: var(--profile-button-bg);
+        transition: all 0.3s ease;
+    }
+
+        .profile-button:hover {
+            color: white !important;
+            transform: translateY(-3px);
+            filter: brightness(1.2);
+        }
+
+    /* Bottom Section */
+
+    .freelancer-bottom {
+        margin-top: 65px;
+        padding: 45px 25px;
+        border-radius: 25px;
+        text-align: center;
+        background: linear-gradient( 135deg, #172b50, #292052, #163d59 );
+        border: 1px solid rgba(100,190,255,0.35);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    }
+
+        .freelancer-bottom h2 {
+            color: white !important;
+            font-size: 32px;
+            font-weight: 850;
+            margin-bottom: 15px;
+        }
+
+        .freelancer-bottom p {
+            color: #e2eaf8 !important;
+            font-size: 16px;
+        }
+
+        .freelancer-bottom span {
+            color: #55dcff;
+            font-weight: 800;
+        }
+
+    /* Scroll Animation */
+
+    .freelancer-reveal {
+        opacity: 0;
+        transform: translateY(35px);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+        .freelancer-reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    /* Responsive */
+
+    @@media (max-width: 768px) {
+
+        .freelancer-page {
+            padding: 45px 15px;
+        }
+
+        .freelancer-hero {
+            padding: 45px 20px;
+            margin-bottom: 45px;
+        }
+
+        .freelancer-card {
+            min-height: auto;
+        }
+
+        .freelancer-description {
+            min-height: auto;
+        }
+
+        .freelancer-section-heading h2 {
+            font-size: 29px;
+        }
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+
+        .freelancer-page {
+            animation: none;
+        }
+
+        .freelancer-reveal {
+            opacity: 1;
+            transform: none;
+            transition: none;
+        }
+    }
+
+</style>
+
+<div class="freelancer-page">
+
+    <div class="container">
+
+        <!-- Hero Section -->
+
+        <div class="freelancer-hero freelancer-reveal">
+
+            <div class="freelancer-small-title">
+                MEET OUR EXPERTS
+            </div>
+
+            <h1>Find Your Perfect AI Freelancer</h1>
+
+            <p>
+                Connect with talented professionals and bring your AI ideas to life.
+                Explore skilled experts and find the right person for your next project.
+            </p>
+
+            <div class="freelancer-count">
+                🚀 Discover 10 Skilled Freelancers
+            </div>
+
+        </div>
+
+
+        <!-- Section Heading -->
+
+        <div class="freelancer-section-heading freelancer-reveal">
+
+            <div class="freelancer-small-title">
+                TALENTED PROFESSIONALS
+            </div>
+
+            <h2>Meet Our Freelancers</h2>
+
+            <p>
+                Explore talented professionals ready to work on your projects.
+            </p>
+
+        </div>
+
+
+        <!-- Freelancer Cards -->
+
+        <div class="row">
+
+            @foreach (var freelancer in freelancers)
+            {
+                var color = profileColors[freelancer.Id - 1];
+
+                <div class="col-lg-4 col-md-6 mb-4 freelancer-reveal">
+
+                    <div class="card freelancer-card"
+                         style="--profile-accent:@color.Accent;
+                        --profile-glow:@color.Glow;
+                        --profile-icon-bg:@color.IconBg;
+                        --profile-button-bg:@color.Button;">
+
+                        <div class="card-body text-center">
+
+                            <div class="profile-circle">
+                                @freelancer.Initials
+                            </div>
+
+                            <h5>
+                                @freelancer.Name
+                            </h5>
+
+                            <p class="freelancer-role">
+                                @freelancer.Role
+                            </p>
+
+                            <p class="freelancer-description">
+                                @freelancer.Description
+                            </p>
+
+                            <div class="mb-3">
+                                <span class="skill-badge">
+                                    @freelancer.Skills
+                                </span>
+                            </div>
+
+                            <hr />
+
+                            <div class="d-flex justify-content-between mb-3">
+
+                                <span class="experience-text">
+                                    Experience
+                                </span>
+
+                                <strong class="experience-value">
+                                    @freelancer.Experience
+                                </strong>
+
+                            </div>
+
+                            <div class="freelancer-rate">
+                                @freelancer.Rate
+                            </div>
+
+                            <a asp-controller="Home"
+                               asp-action="FreelancerProfile"
+                               asp-route-id="@freelancer.Id"
+                               class="btn profile-button w-100">
+
+                                View Profile →
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+
+        <!-- Bottom Section -->
+
+        <div class="freelancer-bottom freelancer-reveal">
+
+            <h2>Looking for the Right AI Expert?</h2>
+
+            <p>
+                Connect with talented professionals and turn your ideas into
+                <span>amazing AI solutions.</span>
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const elements = document.querySelectorAll(".freelancer-reveal");
+
+        const observer = new IntersectionObserver(function (entries) {
+
+            entries.forEach(function (entry) {
+
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show");
+                }
+                else {
+                    entry.target.classList.remove("show");
+                }
+
+            });
+
+        }, {
+            threshold: 0.12
+        });
+
+        elements.forEach(function (element) {
+            observer.observe(element);
+        });
+
+    });
+
+</script>

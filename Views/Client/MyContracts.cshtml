@@ -1,0 +1,419 @@
+﻿@model IEnumerable<AIProjectsFreelancingPlatform.Models.Contract>
+
+@{
+    ViewData["Title"] = "My Contracts";
+}
+
+<style>
+    .contracts-page {
+        min-height: 100vh;
+        padding: 60px 20px;
+        background: linear-gradient(135deg, #080d25, #171044, #071c38);
+        color: white;
+    }
+
+    .contracts-heading {
+        text-align: center;
+        margin-bottom: 45px;
+    }
+
+        .contracts-heading h1 {
+            font-size: 40px;
+            font-weight: 850;
+        }
+
+        .contracts-heading span {
+            background: linear-gradient(90deg, #00dbff, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .contracts-heading p {
+            color: #c5c8e5;
+            font-size: 17px;
+        }
+
+    .contract-card {
+        max-width: 950px;
+        margin: 0 auto 25px;
+        padding: 30px;
+        border-radius: 22px;
+        background: linear-gradient(145deg, #1c2450, #24144c);
+        border: 1px solid rgba(126, 116, 255, 0.4);
+        box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+        transition: 0.3s ease;
+    }
+
+        .contract-card:hover {
+            transform: translateY(-4px);
+            border-color: #00dbff;
+        }
+
+        .contract-card h3 {
+            color: #45dcff;
+            font-weight: 750;
+            margin-bottom: 20px;
+        }
+
+    .contract-info {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .info-box {
+        padding: 17px;
+        border-radius: 13px;
+        background: rgba(8, 13, 37, 0.65);
+        border: 1px solid rgba(130, 120, 255, 0.2);
+    }
+
+        .info-box strong {
+            display: block;
+            color: #45dcff;
+            margin-bottom: 8px;
+        }
+
+        .info-box p {
+            color: #e0e3f5;
+            margin-bottom: 0;
+            line-height: 1.7;
+        }
+
+    .contract-status {
+        display: inline-block;
+        padding: 8px 18px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 13px;
+        background: rgba(34, 197, 94, 0.15);
+        border: 1px solid rgba(34, 197, 94, 0.4);
+        color: #4ade80;
+    }
+
+    /* ADD MILESTONE BUTTON */
+
+    .milestone-button {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 12px 25px;
+        border-radius: 25px;
+        background: linear-gradient(90deg, #087cf5, #9333ea);
+        color: white;
+        font-weight: 700;
+        text-decoration: none;
+        transition: 0.3s ease;
+    }
+
+        .milestone-button:hover {
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(147, 51, 234, 0.4);
+        }
+
+    .empty-message {
+        max-width: 700px;
+        margin: auto;
+        padding: 45px;
+        text-align: center;
+        border-radius: 20px;
+        background: rgba(28, 36, 80, 0.9);
+        border: 1px solid rgba(126, 116, 255, 0.3);
+    }
+
+        .empty-message h3 {
+            color: #45dcff;
+            margin-bottom: 15px;
+        }
+
+        .empty-message p {
+            color: #c5c8e5;
+        }
+
+    .back-button {
+        display: inline-block;
+        margin-top: 25px;
+        padding: 11px 22px;
+        border-radius: 25px;
+        border: 1px solid #7773d9;
+        color: #d8d7ff;
+        text-decoration: none;
+    }
+
+        .back-button:hover {
+            background: rgba(112, 95, 255, 0.18);
+            color: white;
+        }
+
+    @@media (max-width: 768px) {
+        .contract-info {
+            grid-template-columns: 1fr;
+        }
+
+        .contracts-heading h1 {
+            font-size: 30px;
+        }
+
+        .contract-card {
+            padding: 22px;
+        }
+    }
+</style>
+
+
+<div class="contracts-page">
+
+    <div class="container">
+
+        <!-- PAGE HEADING -->
+
+        <div class="contracts-heading">
+
+            <h1>My <span>Contracts</span></h1>
+
+            <p>
+                View and manage your active project contracts.
+            </p>
+
+        </div>
+
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="text-center mb-4">
+
+                <span class="contract-status">
+                    Total Contracts: @Model.Count()
+                </span>
+
+            </div>
+
+
+            @foreach (var contract in Model)
+            {
+                <div class="contract-card">
+
+                    <h3>
+                        📄 Contract #@contract.ContractId
+                    </h3>
+
+
+                    <!-- CONTRACT INFORMATION -->
+
+                    <div class="contract-info">
+
+                        <div class="info-box">
+
+                            <strong>Proposal ID</strong>
+
+                            <p>
+                                @contract.ProposalId
+                            </p>
+
+                        </div>
+
+
+                        <div class="info-box">
+
+                            <strong>Project ID</strong>
+
+                            <p>
+                                @contract.Proposal?.ProjectId
+                            </p>
+
+                        </div>
+
+
+                        <div class="info-box">
+
+                            <strong>Freelancer Name</strong>
+
+                            <p>
+                                @(contract.Proposal?.Freelancer?.User?.FirstName ?? "")
+                                @(contract.Proposal?.Freelancer?.User?.LastName ?? "")
+                            </p>
+
+                        </div>
+
+
+                        <div class="info-box">
+
+                            <strong>Project Category</strong>
+
+                            <p>
+                                @(contract.Proposal?.Project?.Category?.CategoryName
+                                    ?? "Not specified")
+                            </p>
+
+                        </div>
+
+
+                        <div class="info-box">
+
+                            <strong>Agreed Amount</strong>
+
+                            <p>
+                                Rs. @(contract.AgreedAmount?.ToString("N2")
+                                                                    ?? "Not specified")
+                            </p>
+
+                        </div>
+
+
+                        <div class="info-box">
+
+                            <strong>Start Date</strong>
+
+                            <p>
+                                @(contract.StartDate.HasValue
+                                    ? contract.StartDate.Value.ToString("dd MMMM yyyy")
+                                    : "Not specified")
+                            </p>
+
+                        </div>
+
+
+                        <div class="info-box">
+
+                            <strong>End Date</strong>
+
+                            <p>
+                                @(contract.EndDate.HasValue
+                                    ? contract.EndDate.Value.ToString("dd MMMM yyyy")
+                                    : "Not specified")
+                            </p>
+
+                        </div>
+
+
+                        <div class="info-box">
+
+                            <strong>Contract Status</strong>
+
+                            <p>
+                                @(contract.Status ?? "Not specified")
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CONTRACT STATUS -->
+
+                    <div class="mt-4">
+
+                        <span class="contract-status">
+
+                            ✓ @(contract.Status ?? "Not specified")
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- ADD MILESTONE BUTTON -->
+                    <!-- ADD MILESTONE BUTTON -->
+                    @if (contract.Status == "Active")
+                    {
+                        <a href="@Url.Action("CreateMilestone", "Client", new { contractId = contract.ContractId })"
+                           class="milestone-button">
+                            + Add Milestone
+                        </a>
+                    }
+                    <!-- MILESTONES SECTION -->
+                    <div class="mt-4">
+
+                        <h4 style="color: #45dcff; margin-bottom: 20px;">
+                            📌 Contract Milestones
+                        </h4>
+
+                        @if (contract.Milestones != null && contract.Milestones.Any())
+                        {
+                            <div class="table-responsive">
+                                <table class="table table-dark table-bordered text-center">
+
+                                    <thead>
+                                        <tr>
+                                            <th>Milestone ID</th>
+                                            <th>Description</th>
+                                            <th>Amount</th>
+                                            <th>Due Date</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        @foreach (var milestone in contract.Milestones)
+                                        {
+                                            <tr>
+                                                <td>@milestone.MilestoneId</td>
+
+                                                <td>@milestone.Description</td>
+
+                                                <td>
+                                                    Rs. @(milestone.Amount?.ToString("N2") ?? "0.00")
+                                                </td>
+
+                                                <td>
+                                                    @(milestone.DueDate.HasValue
+                                                        ? milestone.DueDate.Value.ToString("dd MMM yyyy")
+                                                        : "Not specified")
+                                                </td>
+
+                                                <td>
+                                                    <span class="contract-status">
+                                                        @(milestone.Status ?? "Pending")
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+
+                                </table>
+                            </div>
+                        }
+                        else
+                        {
+                            <p style="color: #c5c8e5;">
+                                No milestones have been created for this contract yet.
+                            </p>
+                        }
+
+                    </div>
+
+                </div>
+            }
+        }
+        else
+        {
+            <div class="empty-message">
+
+                <h3>📄 No Contracts Yet</h3>
+
+                <p>
+                    You haven't created any contracts yet.
+                    Contracts will appear here when you accept proposals.
+                </p>
+
+            </div>
+        }
+
+
+        <!-- BACK TO DASHBOARD -->
+
+        <div class="text-center">
+
+            <a asp-controller="Client"
+               asp-action="Index"
+               class="back-button">
+
+                ← Back to Dashboard
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

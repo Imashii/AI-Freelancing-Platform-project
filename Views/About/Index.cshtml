@@ -1,0 +1,382 @@
+﻿@{
+    ViewData["Title"] = "About Us";
+}
+
+<style>
+    .about-page {
+        padding: 65px 0;
+        color: white;
+    }
+
+    .about-hero {
+        text-align: center;
+        margin-bottom: 65px;
+    }
+
+        .about-hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+            .about-hero h1 span {
+                background: linear-gradient(90deg, #00d4ff, #a855f7);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+
+        .about-hero p {
+            font-size: 19px;
+            color: #d5ddf5;
+            max-width: 850px;
+            margin: auto;
+            line-height: 1.8;
+        }
+
+    .about-section {
+        padding: 35px;
+        margin-bottom: 30px;
+        border-radius: 22px;
+        background: linear-gradient(145deg, #192950, #11172f);
+        border: 1px solid rgba(120, 120, 255, 0.3);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        transition: 0.4s ease;
+        height: 100%;
+    }
+
+        .about-section:hover {
+            transform: translateY(-8px);
+            border-color: #00d4ff;
+            box-shadow: 0 15px 35px rgba(0, 190, 255, 0.18);
+        }
+
+    .about-icon {
+        width: 65px;
+        height: 65px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, #00bfff, #8055ff);
+        margin-bottom: 22px;
+        box-shadow: 0 5px 20px rgba(0, 190, 255, 0.25);
+    }
+
+    .about-section h3 {
+        font-size: 25px;
+        font-weight: 750;
+        color: #ffffff;
+        margin-bottom: 18px;
+    }
+
+    .about-section p {
+        font-size: 16px;
+        color: #d2daf0;
+        line-height: 1.9;
+        margin-bottom: 0;
+    }
+
+    .about-subtitle {
+        text-align: center;
+        font-size: 34px;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 35px;
+    }
+
+        .about-subtitle span {
+            color: #00d4ff;
+        }
+
+    .about-feature {
+        padding: 25px;
+        border-radius: 18px;
+        background: linear-gradient(145deg, #202b52, #171b3a);
+        border: 1px solid rgba(140, 120, 255, 0.3);
+        height: 100%;
+        transition: 0.3s ease;
+    }
+
+        .about-feature:hover {
+            transform: translateY(-7px);
+            border-color: #a855f7;
+            box-shadow: 0 10px 25px rgba(140, 85, 255, 0.2);
+        }
+
+        .about-feature h4 {
+            color: #00d4ff;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .about-feature p {
+            color: #d2daf0;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+    .about-cta {
+        margin-top: 65px;
+        padding: 50px 30px;
+        text-align: center;
+        border-radius: 25px;
+        background: linear-gradient(120deg, #202b61, #42236f, #17264a);
+        border: 1px solid rgba(160, 130, 255, 0.4);
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+    }
+
+        .about-cta h2 {
+            font-size: 32px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 18px;
+        }
+
+        .about-cta p {
+            color: #e0e7ff;
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 750px;
+            margin: auto;
+        }
+
+    .about-button {
+        display: inline-block;
+        margin-top: 25px;
+        padding: 13px 32px;
+        border-radius: 30px;
+        background: linear-gradient(90deg, #00bfff, #8055ff);
+        color: white;
+        font-weight: 700;
+        text-decoration: none;
+        transition: 0.3s ease;
+        box-shadow: 0 5px 20px rgba(0, 190, 255, 0.3);
+    }
+
+        .about-button:hover {
+            color: white;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(130, 85, 255, 0.5);
+        }
+
+    .about-section,
+    .about-feature,
+    .about-cta {
+        animation: aboutAppear 0.8s ease both;
+    }
+
+    @@keyframes aboutAppear {
+        from {
+            opacity: 0;
+            transform: translateY(25px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .about-hero h1 {
+            font-size: 36px;
+        }
+
+        .about-hero p {
+            font-size: 16px;
+        }
+
+        .about-subtitle {
+            font-size: 28px;
+        }
+
+        .about-cta h2 {
+            font-size: 25px;
+        }
+
+        .about-page {
+            padding: 40px 0;
+        }
+    }
+</style>
+
+<div class="container about-page">
+
+    <!-- Hero Section -->
+    <div class="about-hero">
+
+        <h1>About <span>Our Platform</span></h1>
+
+        <p>
+            Welcome to AI Projects & Services Freelancing Platform.
+            A platform designed to connect clients with talented
+            freelancers who provide innovative Artificial Intelligence
+            projects and professional services.
+        </p>
+
+    </div>
+
+    <!-- About Our Platform -->
+    <div class="row g-4 mb-5">
+
+        <div class="col-md-12">
+
+            <div class="about-section">
+
+                <div class="about-icon">
+                    🤖
+                </div>
+
+                <h3>Who We Are</h3>
+
+                <p>
+                    AI Projects & Services is a freelancing platform
+                    that brings clients and skilled freelancers together
+                    in one place. Our platform allows clients to explore
+                    AI-related projects and find suitable professionals
+                    for their requirements.
+
+                    Freelancers can showcase their technical skills,
+                    present their services and discover new project
+                    opportunities through our platform.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Mission and Vision -->
+    <h2 class="about-subtitle">
+        Our <span>Purpose</span>
+    </h2>
+
+    <div class="row g-4 mb-5">
+
+        <div class="col-md-6">
+
+            <div class="about-section">
+
+                <div class="about-icon">
+                    🎯
+                </div>
+
+                <h3>Our Mission</h3>
+
+                <p>
+                    Our mission is to make Artificial Intelligence
+                    services more accessible by connecting clients
+                    with skilled freelancers through a simple and
+                    user-friendly platform.
+
+                    We aim to create opportunities for freelancers
+                    while helping clients find suitable AI solutions.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="about-section">
+
+                <div class="about-icon">
+                    🚀
+                </div>
+
+                <h3>Our Vision</h3>
+
+                <p>
+                    Our vision is to build a trusted digital platform
+                    where clients and freelancers can connect,
+                    collaborate and grow together in the rapidly
+                    developing field of Artificial Intelligence.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Why Choose Us -->
+    <h2 class="about-subtitle">
+        Why Choose <span>Us?</span>
+    </h2>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+
+            <div class="about-feature">
+
+                <h4>💡 AI-Focused Projects</h4>
+
+                <p>
+                    Explore projects and services related to
+                    Artificial Intelligence, Machine Learning
+                    and Data Science.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="about-feature">
+
+                <h4>👨‍💻 Skilled Freelancers</h4>
+
+                <p>
+                    Discover talented freelancers with different
+                    technical skills and experience.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="about-feature">
+
+                <h4>🌐 Easy Connections</h4>
+
+                <p>
+                    Find project opportunities and connect
+                    clients with freelancers through one platform.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Bottom Section -->
+    <div class="about-cta">
+
+        <h2>Be Part of the AI Future!</h2>
+
+        <p>
+            Whether you are a client searching for innovative
+            AI solutions or a freelancer looking for new opportunities,
+            our platform brings you closer to your goals.
+            Explore our platform and discover new possibilities.
+        </p>
+
+        <a asp-controller="Home"
+           asp-action="Projects"
+           class="about-button">
+            Explore Projects →
+        </a>
+
+    </div>
+
+</div>

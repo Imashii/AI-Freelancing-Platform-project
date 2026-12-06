@@ -1,0 +1,333 @@
+﻿@{
+    ViewData["Title"] = "Services";
+}
+
+<style>
+    .services-page {
+        min-height: 100vh;
+        padding: 70px 20px;
+        position: relative;
+        overflow: hidden;
+        background: radial-gradient(ellipse at 15% 20%, rgba(0, 180, 255, 0.20), transparent 40%), radial-gradient(ellipse at 85% 75%, rgba(145, 70, 255, 0.20), transparent 40%), linear-gradient(135deg, #080d25, #111b3d, #17113d);
+        background-size: 200% 200%;
+        animation: servicesBackground 15s ease infinite;
+    }
+
+    @@keyframes servicesBackground {
+        0% {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+
+    .services-heading {
+        text-align: center;
+        margin-bottom: 65px;
+        position: relative;
+    }
+
+    .small-title {
+        color: #51d9ff;
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+    }
+
+    .services-heading h1 {
+        font-size: clamp(38px, 5vw, 58px);
+        font-weight: 850;
+        margin: 15px 0;
+        background: linear-gradient(90deg, #51d9ff, #a78bfa, #ff91c8);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .services-heading p {
+        color: #d9e7ff;
+        font-size: 17px;
+        line-height: 1.8;
+    }
+
+    .service-card {
+        height: 100%;
+        min-height: 350px;
+        padding: 32px 27px;
+        border-radius: 24px;
+        background: linear-gradient(145deg, #172b50, #20204a, #182d48);
+        border: 1px solid rgba(100, 190, 255, 0.3);
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+        color: white;
+    }
+
+        .service-card::before {
+            content: "";
+            position: absolute;
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            background: var(--glow);
+            filter: blur(75px);
+            opacity: 0.15;
+            top: -55px;
+            right: -45px;
+        }
+
+        .service-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--accent);
+            box-shadow: 0 22px 45px rgba(55, 85, 140, 0.35);
+        }
+
+    .service-icon {
+        width: 75px;
+        height: 75px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 22px;
+        background: var(--icon-bg);
+        font-size: 35px;
+        margin-bottom: 25px;
+        position: relative;
+        transition: transform 0.4s ease;
+    }
+
+    .service-card:hover .service-icon {
+        transform: rotate(8deg) scale(1.12);
+    }
+
+    .service-card h5 {
+        font-size: 22px;
+        font-weight: 800;
+        color: #ffffff;
+        margin-bottom: 15px;
+        line-height: 1.4;
+        position: relative;
+    }
+
+    .service-card p {
+        color: #e2eaf8;
+        font-size: 15px;
+        line-height: 1.8;
+        min-height: 80px;
+        position: relative;
+    }
+
+    .service-price {
+        color: var(--accent);
+        font-size: 18px;
+        font-weight: 800;
+        margin-top: 18px;
+        position: relative;
+    }
+
+    .service-btn {
+        display: inline-block;
+        padding: 11px 23px;
+        border-radius: 30px;
+        margin-top: 18px;
+        color: white !important;
+        text-decoration: none;
+        font-weight: 700;
+        background: var(--button-bg);
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+        .service-btn:hover {
+            color: white;
+            transform: translateX(5px);
+            filter: brightness(1.15);
+        }
+
+    .services-bottom {
+        text-align: center;
+        margin-top: 60px;
+        padding: 45px 25px;
+        background: linear-gradient(135deg, #172b50, #292052, #163d59);
+        border: 1px solid rgba(100, 190, 255, 0.35);
+        border-radius: 25px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    }
+
+        .services-bottom h2 {
+            font-size: 34px;
+            font-weight: 850;
+            color: white;
+            margin-bottom: 18px;
+        }
+
+        .services-bottom p {
+            color: #d9e7ff;
+            font-size: 17px;
+        }
+
+        .services-bottom span {
+            color: #55dcff;
+            font-weight: 800;
+        }
+
+    @@media (max-width: 768px) {
+        .services-page {
+            padding: 50px 15px;
+        }
+
+        .services-heading {
+            margin-bottom: 40px;
+        }
+
+        .service-card {
+            min-height: 340px;
+        }
+    }
+</style>
+
+<div class="services-page">
+    <div class="container">
+
+        <div class="services-heading">
+            <div class="small-title">WHAT WE OFFER</div>
+
+            <h1>Explore Our AI Services</h1>
+
+            <p>
+                Discover professional AI services offered by talented freelancers.
+                Find the right solutions to bring your ideas to life.
+            </p>
+        </div>
+
+        <div class="row">
+
+            <!-- Service 1 -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="service-card" style="--accent:#51d9ff; --glow:#00bfff; --icon-bg:rgba(0,191,255,0.15); --button-bg:linear-gradient(90deg,#087cf0,#36c8ff);">
+                    <div class="service-icon">🤖</div>
+                    <h5>AI Chatbot Development</h5>
+                    <p>Create intelligent chatbots for websites and businesses with smart AI-powered conversations.</p>
+                    <div class="service-price">Starting from $100</div>
+                    <a asp-controller="Home" asp-action="ServiceDetails" asp-route-id="1" class="service-btn">View Service →</a>
+                </div>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="service-card" style="--accent:#c49aff; --glow:#9b59ff; --icon-bg:rgba(155,89,255,0.15); --button-bg:linear-gradient(90deg,#7939d9,#b46bff);">
+                    <div class="service-icon">🧠</div>
+                    <h5>Machine Learning</h5>
+                    <p>Develop machine learning models to help businesses make intelligent predictions and decisions.</p>
+                    <div class="service-price">Starting from $200</div>
+                    <a asp-controller="Home" asp-action="ServiceDetails" asp-route-id="2" class="service-btn">View Service →</a>
+                </div>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="service-card" style="--accent:#62f5bd; --glow:#00e6a0; --icon-bg:rgba(0,230,160,0.15); --button-bg:linear-gradient(90deg,#079b77,#38d9a2);">
+                    <div class="service-icon">📊</div>
+                    <h5>Data Analysis</h5>
+                    <p>Analyze complex data and generate meaningful business insights using modern analytical techniques.</p>
+                    <div class="service-price">Starting from $150</div>
+                    <a asp-controller="Home" asp-action="ServiceDetails" asp-route-id="3" class="service-btn">View Service →</a>
+                </div>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="service-card" style="--accent:#ffb86b; --glow:#ff8c42; --icon-bg:rgba(255,140,66,0.15); --button-bg:linear-gradient(90deg,#ed7b20,#ffb347);">
+                    <div class="service-icon">🎨</div>
+                    <h5>AI Image Generation</h5>
+                    <p>Create unique digital artwork, illustrations and creative images using advanced AI tools.</p>
+                    <div class="service-price">Starting from $80</div>
+                    <a asp-controller="Home" asp-action="ServiceDetails" asp-route-id="4" class="service-btn">View Service →</a>
+                </div>
+            </div>
+
+            <!-- Service 5 -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="service-card" style="--accent:#ff91c8; --glow:#ff4fa3; --icon-bg:rgba(255,79,163,0.15); --button-bg:linear-gradient(90deg,#d63384,#ff69b4);">
+                    <div class="service-icon">💬</div>
+                    <h5>Natural Language Processing</h5>
+                    <p>Build AI solutions that understand, process and generate human language.</p>
+                    <div class="service-price">Starting from $180</div>
+                    <a asp-controller="Home" asp-action="ServiceDetails" asp-route-id="5" class="service-btn">View Service →</a>
+                </div>
+            </div>
+
+            <!-- Service 6 -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="service-card" style="--accent:#77aaff; --glow:#397bff; --icon-bg:rgba(57,123,255,0.15); --button-bg:linear-gradient(90deg,#2864d8,#5595ff);">
+                    <div class="service-icon">👁️</div>
+                    <h5>Computer Vision</h5>
+                    <p>Develop intelligent systems that recognize images, objects and visual information.</p>
+                    <div class="service-price">Starting from $220</div>
+                    <a asp-controller="Home" asp-action="ServiceDetails" asp-route-id="6" class="service-btn">View Service →</a>
+                </div>
+            </div>
+
+            <!-- Service 7 -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="service-card" style="--accent:#ffe16b; --glow:#ffc400; --icon-bg:rgba(255,196,0,0.15); --button-bg:linear-gradient(90deg,#d6a500,#f5d547);">
+                    <div class="service-icon">⚙️</div>
+                    <h5>AI Automation</h5>
+                    <p>Automate repetitive business tasks and improve productivity with intelligent workflows.</p>
+                    <div class="service-price">Starting from $120</div>
+                    <a asp-controller="Home" asp-action="ServiceDetails" asp-route-id="7" class="service-btn">View Service →</a>
+                </div>
+            </div>
+
+            <!-- Service 8 -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="service-card" style="--accent:#9bff9b; --glow:#36d936; --icon-bg:rgba(54,217,54,0.15); --button-bg:linear-gradient(90deg,#269b48,#61d982);">
+                    <div class="service-icon">⭐</div>
+                    <h5>Recommendation Systems</h5>
+                    <p>Build personalized recommendation systems for products, services and digital platforms.</p>
+                    <div class="service-price">Starting from $170</div>
+                    <a asp-controller="Home" asp-action="ServiceDetails" asp-route-id="8" class="service-btn">View Service →</a>
+                </div>
+            </div>
+
+            <!-- Service 9 -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="service-card" style="--accent:#ff9b9b; --glow:#ff4545; --icon-bg:rgba(255,69,69,0.15); --button-bg:linear-gradient(90deg,#d93636,#ff7777);">
+                    <div class="service-icon">📈</div>
+                    <h5>Predictive Analytics</h5>
+                    <p>Use historical data and AI models to forecast trends and support better business planning.</p>
+                    <div class="service-price">Starting from $190</div>
+                    <a asp-controller="Home" asp-action="ServiceDetails" asp-route-id="9" class="service-btn">View Service →</a>
+                </div>
+            </div>
+
+            <!-- Service 10 -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="service-card" style="--accent:#d0a6ff; --glow:#a855f7; --icon-bg:rgba(168,85,247,0.15); --button-bg:linear-gradient(90deg,#8338ec,#b47aff);">
+                    <div class="service-icon">🔗</div>
+                    <h5>AI Integration</h5>
+                    <p>Integrate powerful AI features into existing websites, applications and business systems.</p>
+                    <div class="service-price">Starting from $160</div>
+                    <a asp-controller="Home" asp-action="ServiceDetails" asp-route-id="10" class="service-btn">View Service →</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="services-bottom">
+            <h2>Have a Project in Mind?</h2>
+            <p>
+                Find talented freelancers and turn your ideas into
+                <span>reality with AI.</span>
+            </p>
+        </div>
+
+    </div>
+</div>="--accent:#62f5bd; --glow:#00e6a0; --icon-bg

@@ -1,0 +1,374 @@
+﻿@model IEnumerable<AIProjectsFreelancingPlatform.Models.Proposal>
+
+@{
+    ViewData["Title"] = "My Proposals";
+}
+
+<style>
+    .my-proposals-page {
+        min-height: 100vh;
+        padding: 60px 20px;
+        background: linear-gradient(135deg, #080d25, #171044, #071c38);
+        color: white;
+    }
+
+    .proposals-heading {
+        text-align: center;
+        margin-bottom: 45px;
+    }
+
+        .proposals-heading h1 {
+            font-size: 40px;
+            font-weight: 850;
+        }
+
+        .proposals-heading span {
+            background: linear-gradient(90deg, #00dbff, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .proposals-heading p {
+            color: #c5c8e5;
+        }
+
+    .proposal-card {
+        max-width: 950px;
+        margin: 0 auto 25px;
+        padding: 30px;
+        border-radius: 22px;
+        background: linear-gradient(145deg, #1c2450, #24144c);
+        border: 1px solid rgba(126, 116, 255, 0.4);
+        box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+        transition: 0.3s ease;
+    }
+
+        .proposal-card:hover {
+            transform: translateY(-4px);
+            border-color: #00dbff;
+        }
+
+        .proposal-card h3 {
+            color: #45dcff;
+            font-weight: 750;
+            margin-bottom: 20px;
+        }
+
+    .proposal-info {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .info-box {
+        padding: 17px;
+        border-radius: 13px;
+        background: rgba(8, 13, 37, 0.65);
+        border: 1px solid rgba(130, 120, 255, 0.2);
+    }
+
+        .info-box strong {
+            display: block;
+            color: #45dcff;
+            margin-bottom: 8px;
+        }
+
+        .info-box p {
+            color: #e0e3f5;
+            margin-bottom: 0;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+    .status-badge {
+        display: inline-block;
+        padding: 8px 18px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 13px;
+    }
+
+    .status-pending {
+        background: rgba(250, 204, 21, 0.13);
+        border: 1px solid rgba(250, 204, 21, 0.4);
+        color: #fde047;
+    }
+
+    .status-accepted {
+        background: rgba(34, 197, 94, 0.15);
+        border: 1px solid rgba(34, 197, 94, 0.4);
+        color: #4ade80;
+    }
+
+    .status-rejected {
+        background: rgba(239, 68, 68, 0.15);
+        border: 1px solid rgba(239, 68, 68, 0.4);
+        color: #f87171;
+    }
+
+    .empty-message {
+        max-width: 700px;
+        margin: auto;
+        padding: 45px;
+        text-align: center;
+        border-radius: 20px;
+        background: rgba(28, 36, 80, 0.9);
+        border: 1px solid rgba(126, 116, 255, 0.3);
+    }
+
+        .empty-message h3 {
+            color: #45dcff;
+            margin-bottom: 15px;
+        }
+
+        .empty-message p {
+            color: #c5c8e5;
+        }
+
+    @@media (max-width: 768px) {
+        .proposal-info {
+            grid-template-columns: 1fr;
+        }
+
+        .proposals-heading h1 {
+            font-size: 30px;
+        }
+
+        .proposal-card {
+            padding: 22px;
+        }
+    }
+</style>
+
+
+<div class="my-proposals-page">
+
+    <div class="container">
+
+        <div class="proposals-heading">
+
+            <h1>My <span>Proposals</span></h1>
+
+            <p>
+                Track your submitted proposals and check their status.
+            </p>
+
+        </div>
+
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="text-center mb-4">
+
+                <span class="status-badge status-pending">
+                    Total Proposals: @Model.Count()
+                </span>
+
+            </div>
+
+            @foreach (var proposal in Model)
+            {
+                <div class="proposal-card">
+
+                    <h3>
+                        📋 Project #@proposal.ProjectId
+                    </h3>
+
+                    <div class="proposal-info">
+
+                        <div class="info-box">
+
+                            <strong>Project Category</strong>
+
+                            <p>
+                                @(proposal.Project?.Category?.CategoryName
+                                    ?? "Not specified")
+                            </p>
+
+                        </div>
+
+                        <div class="info-box">
+
+                            <strong>Proposed Budget</strong>
+
+                            <p>
+                                @(proposal.ProposedBudget.HasValue
+                                    ? "Rs. " + proposal.ProposedBudget.Value.ToString("N2")
+                                    : "Not specified")
+                            </p>
+
+                        </div>
+
+                        <div class="info-box">
+
+                            <strong>Cover Letter</strong>
+
+                            <p>
+                                @(proposal.CoverLetter ?? "No cover letter")
+                            </p>
+
+                        </div>
+
+                        <div class="info-box">
+
+                            <strong>Delivery Time</strong>
+
+                            <p>
+                                @(proposal.DeliveryTime.HasValue
+                                    ? proposal.DeliveryTime.Value + " Days"
+                                    : "Not specified")
+                            </p>
+
+                        </div>
+
+                        <div class="info-box">
+
+                            <strong>Submitted Date</strong>
+
+                            <p>
+                                @(proposal.SubmittedAt.HasValue
+                                    ? proposal.SubmittedAt.Value.ToString("dd MMMM yyyy")
+                                    : "Not specified")
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="mt-4">
+
+                        @if (proposal.Status == "Accepted")
+                        {
+                            <span class="status-badge status-accepted">
+                                ✓ Accepted
+                            </span>
+                        }
+                        else if (proposal.Status == "Rejected")
+                        {
+                            <span class="status-badge status-rejected">
+                                ✕ Rejected
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="status-badge status-pending">
+                                ⏳ Pending
+                            </span>
+                        }
+
+                    </div>
+                    @if (proposal.Contract != null)
+                    {
+                        <div class="mt-4">
+
+                            <h4 style="color: #45dcff; margin-bottom: 20px;">
+                                📌 Contract Milestones
+                            </h4>
+
+                            @if (proposal.Contract.Milestones != null &&
+                                 proposal.Contract.Milestones.Any())
+                            {
+                                <div class="table-responsive">
+
+                                    <table class="table table-dark table-bordered text-center">
+
+                                        <thead>
+                                            <tr>
+                                                <th>Description</th>
+                                                <th>Amount</th>
+                                                <th>Due Date</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            @foreach (var milestone in proposal.Contract.Milestones)
+                                            {
+                                                <tr>
+                                                    <td>@milestone.Description</td>
+
+                                                    <td>
+                                                        Rs. @(milestone.Amount?.ToString("N2") ?? "0.00")
+                                                    </td>
+
+                                                    <td>
+                                                        @(milestone.DueDate.HasValue
+                                                            ? milestone.DueDate.Value.ToString("dd MMM yyyy")
+                                                            : "Not specified")
+                                                    </td>
+
+                                                    <td>
+                                                        <form asp-controller="Freelancer"
+                                                              asp-action="UpdateMilestoneStatus"
+                                                              method="post">
+
+                                                            @Html.AntiForgeryToken()
+
+                                                            <input type="hidden"
+                                                                   name="milestoneId"
+                                                                   value="@milestone.MilestoneId" />
+
+                                                            <select name="status" class="form-select mb-2">
+
+                                                                <option value="Pending"
+                                                                        selected="@(milestone.Status == "Pending")">
+                                                                    Pending
+                                                                </option>
+
+                                                                <option value="In Progress"
+                                                                        selected="@(milestone.Status == "In Progress")">
+                                                                    In Progress
+                                                                </option>
+
+                                                                <option value="Completed"
+                                                                        selected="@(milestone.Status == "Completed")">
+                                                                    Completed
+                                                                </option>
+
+                                                            </select>
+
+                                                            <button type="submit" class="btn btn-primary btn-sm">
+                                                                Update Status
+                                                            </button>
+
+                                                        </form>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+
+                                    </table>
+
+                                </div>
+                            }
+                            else
+                            {
+                                <p style="color: #c5c8e5;">
+                                    No milestones have been created for this contract yet.
+                                </p>
+                            }
+
+                        </div>
+                    }
+
+                </div>
+            }
+        }
+        else
+        {
+            <div class="empty-message">
+
+                <h3>📭 No Proposals Yet</h3>
+
+                <p>
+                    You haven't submitted any proposals yet.
+                    Projects you apply for will appear here.
+                </p>
+
+            </div>
+        }
+
+    </div>
+
+</div>

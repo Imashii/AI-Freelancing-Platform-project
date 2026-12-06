@@ -1,0 +1,812 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<style>
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        margin: 0;
+        color: #ffffff;
+        background: linear-gradient(-45deg, #080d20, #171238, #142b49, #25113e);
+        background-size: 400% 400%;
+        animation: backgroundFlow 15s ease infinite;
+        overflow-x: hidden;
+    }
+
+    @@keyframes backgroundFlow {
+        0% {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+
+    .home-container {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .floating-ai {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+        .floating-ai span {
+            position: absolute;
+            color: #55eaff;
+            font-size: 35px;
+            opacity: 0.35;
+            text-shadow: 0 0 15px #00d9ff;
+            animation: floatAI 12s ease-in-out infinite;
+        }
+
+            .floating-ai span:nth-child(1) {
+                top: 12%;
+                left: 8%;
+            }
+
+            .floating-ai span:nth-child(2) {
+                top: 28%;
+                left: 85%;
+                animation-delay: 2s;
+            }
+
+            .floating-ai span:nth-child(3) {
+                top: 65%;
+                left: 12%;
+                animation-delay: 4s;
+            }
+
+            .floating-ai span:nth-child(4) {
+                top: 78%;
+                left: 80%;
+                animation-delay: 1s;
+            }
+
+            .floating-ai span:nth-child(5) {
+                top: 45%;
+                left: 94%;
+                animation-delay: 3s;
+            }
+
+            .floating-ai span:nth-child(6) {
+                top: 88%;
+                left: 40%;
+                animation-delay: 5s;
+            }
+
+            .floating-ai span:nth-child(7) {
+                top: 8%;
+                left: 55%;
+                animation-delay: 2s;
+            }
+
+            .floating-ai span:nth-child(8) {
+                top: 55%;
+                left: 50%;
+                animation-delay: 6s;
+            }
+
+    @@keyframes floatAI {
+        0%, 100% {
+            transform: translateY(0) rotate(0deg);
+        }
+
+        50% {
+            transform: translateY(-35px) rotate(15deg);
+        }
+    }
+
+    .home-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    .hero-section {
+        min-height: 620px;
+        display: flex;
+        align-items: center;
+        padding: 80px 0;
+    }
+
+    .hero-title {
+        font-size: clamp(38px, 5vw, 65px);
+        font-weight: 800;
+        line-height: 1.2;
+        margin-bottom: 25px;
+    }
+
+    .gradient-text {
+        background: linear-gradient(90deg, #00eaff, #a66cff, #ff69c9);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .hero-description {
+        font-size: 18px;
+        line-height: 1.8;
+        color: #d0d8ed;
+        max-width: 600px;
+    }
+
+    .hero-buttons {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+    }
+
+    .main-btn {
+        padding: 14px 28px;
+        border-radius: 30px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: 0.3s;
+        display: inline-block;
+    }
+
+    .primary-btn {
+        color: #071020;
+        background: linear-gradient(90deg, #00eaff, #9b7cff);
+        box-shadow: 0 0 25px rgba(0, 234, 255, 0.3);
+    }
+
+    .secondary-btn {
+        color: white;
+        border: 1px solid #00eaff;
+    }
+
+    .main-btn:hover {
+        transform: translateY(-5px);
+        color: white;
+        box-shadow: 0 0 25px rgba(0, 234, 255, 0.5);
+    }
+
+    .robot-area {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 400px;
+        position: relative;
+    }
+
+    .robot {
+        font-size: 190px;
+        filter: drop-shadow(0 0 30px #00d9ff);
+        animation: robotFloat 3s ease-in-out infinite;
+    }
+
+    @@keyframes robotFloat {
+        0%, 100% {
+            transform: translateY(0) rotate(-3deg);
+        }
+
+        50% {
+            transform: translateY(-25px) rotate(3deg);
+        }
+    }
+
+    .robot-glow {
+        position: absolute;
+        width: 250px;
+        height: 250px;
+        border-radius: 50%;
+        background: rgba(0, 225, 255, 0.12);
+        filter: blur(45px);
+        z-index: -1;
+    }
+
+    .section {
+        padding: 85px 0;
+    }
+
+    .section-title {
+        font-size: 38px;
+        font-weight: 800;
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    .section-subtitle {
+        text-align: center;
+        color: #c2cbe0;
+        font-size: 17px;
+        margin-bottom: 50px;
+    }
+
+    .stat-card,
+    .feature-card,
+    .service-card,
+    .project-card,
+    .step-card {
+        height: 100%;
+        padding: 30px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(100, 220, 255, 0.2);
+        backdrop-filter: blur(12px);
+        transition: 0.4s;
+    }
+
+        .stat-card:hover,
+        .feature-card:hover,
+        .service-card:hover,
+        .project-card:hover,
+        .step-card:hover {
+            transform: translateY(-10px);
+            border-color: #00eaff;
+            box-shadow: 0 10px 35px rgba(0, 225, 255, 0.2);
+        }
+
+    .stat-number {
+        font-size: 38px;
+        font-weight: 800;
+        color: #00eaff;
+    }
+
+    .stat-label {
+        color: #d0d8ed;
+        font-size: 16px;
+    }
+
+    .card-icon {
+        font-size: 48px;
+        margin-bottom: 20px;
+        display: block;
+    }
+
+    .card-title {
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: #ffffff;
+    }
+
+    .card-text {
+        color: #c8d1e5;
+        line-height: 1.8;
+        font-size: 16px;
+    }
+
+    .project-card {
+        overflow: hidden;
+    }
+
+    .project-label {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 20px;
+        background: rgba(0, 234, 255, 0.15);
+        color: #00eaff;
+        font-size: 13px;
+        margin-bottom: 15px;
+    }
+
+    .step-number {
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 23px;
+        font-weight: 800;
+        color: #071020;
+        background: linear-gradient(135deg, #00eaff, #a66cff);
+        margin-bottom: 20px;
+    }
+
+    .join-section {
+        text-align: center;
+        padding: 65px 30px;
+        border-radius: 25px;
+        background: linear-gradient(120deg, rgba(0, 220, 255, 0.15), rgba(155, 100, 255, 0.18));
+        border: 1px solid rgba(0, 234, 255, 0.3);
+    }
+
+    .reveal {
+        opacity: 0;
+        transform: translateY(45px);
+        transition: all 0.8s ease;
+    }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    .hero-badge {
+        display: inline-block;
+        padding: 9px 18px;
+        border-radius: 25px;
+        background: rgba(0, 234, 255, 0.12);
+        border: 1px solid rgba(0, 234, 255, 0.35);
+        color: #00eaff;
+        margin-bottom: 25px;
+    }
+
+    .hero-highlight {
+        color: #00eaff;
+    }
+
+    .footer-text {
+        color: #aebbd2;
+        text-align: center;
+        padding: 25px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        margin-top: 70px;
+    }
+
+    @@media (max-width: 768px) {
+        .hero-section {
+            text-align: center;
+            padding: 60px 15px;
+        }
+
+        .hero-description {
+            margin: auto;
+        }
+
+        .hero-buttons {
+            justify-content: center;
+        }
+
+        .robot {
+            font-size: 130px;
+        }
+
+        .section-title {
+            font-size: 30px;
+        }
+    }
+</style>
+
+<div class="home-container">
+
+    <div class="floating-ai">
+        <span>🤖</span>
+        <span>💻</span>
+        <span>✦</span>
+        <span>AI</span>
+        <span>⚡</span>
+        <span>🧠</span>
+        <span>{ }</span>
+        <span>✨</span>
+    </div>
+
+    <div class="home-content">
+
+        <!-- HERO SECTION -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="row align-items-center">
+
+                    <div class="col-lg-7 reveal">
+                        <div class="hero-badge">
+                            ✨ AI-Powered Freelancing Platform
+                        </div>
+
+                        <h1 class="hero-title">
+                            Bring Your Ideas To Life With
+                            <span class="gradient-text">Artificial Intelligence</span>
+                        </h1>
+
+                        <p class="hero-description">
+                            Connect with talented freelancers, discover exciting projects,
+                            and turn your creative ideas into reality.
+                            Experience a smarter way to work and collaborate.
+                        </p>
+
+                        <div class="hero-buttons">
+                            <a asp-controller="Home" asp-action="Projects"
+                               class="main-btn primary-btn">
+                                Explore Projects →
+                            </a>
+
+                            <a asp-controller="Home" asp-action="Freelancers"
+                               class="main-btn secondary-btn">
+                                Find Freelancers
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5 reveal">
+                        <div class="robot-area">
+                            <div class="robot-glow"></div>
+                            <div class="robot">🤖</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="section">
+            <div class="container">
+                <div class="row g-4 text-center">
+
+                    <div class="col-md-3 col-6 reveal">
+                        <div class="stat-card">
+                            <div class="stat-number">100+</div>
+                            <div class="stat-label">Projects</div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-6 reveal">
+                        <div class="stat-card">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-label">Freelancers</div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-6 reveal">
+                        <div class="stat-card">
+                            <div class="stat-number">30+</div>
+                            <div class="stat-label">Clients</div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-6 reveal">
+                        <div class="stat-card">
+                            <div class="stat-number">24/7</div>
+                            <div class="stat-label">Platform Access</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="section" id="services">
+            <div class="container">
+
+                <h2 class="section-title reveal">
+                    What We <span class="gradient-text">Offer</span>
+                </h2>
+
+                <p class="section-subtitle reveal">
+                    Everything you need to succeed in the digital world.
+                </p>
+
+                <div class="row g-4">
+
+                    <div class="col-lg-4 col-md-6 reveal">
+                        <div class="service-card">
+                            <span class="card-icon">💻</span>
+                            <h3 class="card-title">Web Development</h3>
+                            <p class="card-text">
+                                Find skilled developers to create modern,
+                                responsive and powerful websites.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 reveal">
+                        <div class="service-card">
+                            <span class="card-icon">🎨</span>
+                            <h3 class="card-title">Creative Design</h3>
+                            <p class="card-text">
+                                Bring your ideas to life with creative
+                                graphic designers and UI/UX experts.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 reveal">
+                        <div class="service-card">
+                            <span class="card-icon">🤖</span>
+                            <h3 class="card-title">AI Solutions</h3>
+                            <p class="card-text">
+                                Discover innovative AI-powered solutions
+                                for your business and projects.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 reveal">
+                        <div class="service-card">
+                            <span class="card-icon">📊</span>
+                            <h3 class="card-title">Data Analysis</h3>
+                            <p class="card-text">
+                                Turn information into useful insights
+                                with professional data analysis services.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 reveal">
+                        <div class="service-card">
+                            <span class="card-icon">📱</span>
+                            <h3 class="card-title">Mobile Applications</h3>
+                            <p class="card-text">
+                                Build innovative mobile applications
+                                for your business and customers.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 reveal">
+                        <div class="service-card">
+                            <span class="card-icon">🚀</span>
+                            <h3 class="card-title">Digital Innovation</h3>
+                            <p class="card-text">
+                                Explore modern digital solutions
+                                to grow your ideas and opportunities.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="section" id="projects">
+            <div class="container">
+
+                <h2 class="section-title reveal">
+                    Explore <span class="gradient-text">Projects</span>
+                </h2>
+
+                <p class="section-subtitle reveal">
+                    Discover opportunities and work on exciting projects.
+                </p>
+
+                <div class="row g-4">
+
+                    <div class="col-lg-4 col-md-6 reveal">
+                        <div class="project-card">
+                            <span class="project-label">Web Development</span>
+                            <h3 class="card-title">Website Development</h3>
+                            <p class="card-text">
+                                Create modern and professional websites
+                                for businesses and individuals.
+                            </p>
+                            <a asp-controller="Home" asp-action="Projects"
+                               class="main-btn secondary-btn mt-3">
+                                View Projects →
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 reveal">
+                        <div class="project-card">
+                            <span class="project-label">Artificial Intelligence</span>
+                            <h3 class="card-title">AI-Based Solutions</h3>
+                            <p class="card-text">
+                                Develop intelligent solutions using
+                                modern artificial intelligence technologies.
+                            </p>
+                            <a asp-controller="Home" asp-action="Projects"
+                               class="main-btn secondary-btn mt-3">
+                                View Projects →
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 reveal">
+                        <div class="project-card">
+                            <span class="project-label">Creative Design</span>
+                            <h3 class="card-title">Graphic Design</h3>
+                            <p class="card-text">
+                                Create attractive graphics, logos
+                                and digital designs.
+                            </p>
+                            <a asp-controller="Home" asp-action="Projects"
+                               class="main-btn secondary-btn mt-3">
+                                View Projects →
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section class="section" id="how-it-works">
+            <div class="container">
+
+                <h2 class="section-title reveal">
+                    How It <span class="gradient-text">Works</span>
+                </h2>
+
+                <p class="section-subtitle reveal">
+                    Start your journey in just a few simple steps.
+                </p>
+
+                <div class="row g-4">
+
+                    <div class="col-lg-4 col-md-6 reveal">
+                        <div class="step-card">
+                            <div class="step-number">01</div>
+                            <h3 class="card-title">Create Your Account</h3>
+                            <p class="card-text">
+                                Register on our platform and create
+                                your personal profile.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 reveal">
+                        <div class="step-card">
+                            <div class="step-number">02</div>
+                            <h3 class="card-title">Explore Opportunities</h3>
+                            <p class="card-text">
+                                Find projects, discover freelancers
+                                and explore available services.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 reveal">
+                        <div class="step-card">
+                            <div class="step-number">03</div>
+                            <h3 class="card-title">Start Collaborating</h3>
+                            <p class="card-text">
+                                Connect with others and bring
+                                your ideas and projects to life.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY CHOOSE US -->
+        <section class="section" id="why-us">
+            <div class="container">
+
+                <h2 class="section-title reveal">
+                    Why Choose <span class="gradient-text">Our Platform?</span>
+                </h2>
+
+                <p class="section-subtitle reveal">
+                    A smarter way to connect, collaborate and grow.
+                </p>
+
+                <div class="row g-4">
+
+                    <div class="col-md-6 reveal">
+                        <div class="feature-card">
+                            <span class="card-icon">⚡</span>
+                            <h3 class="card-title">Smart Platform</h3>
+                            <p class="card-text">
+                                Experience a modern platform designed
+                                to make freelancing easier and more efficient.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 reveal">
+                        <div class="feature-card">
+                            <span class="card-icon">🌍</span>
+                            <h3 class="card-title">Connect with Talent</h3>
+                            <p class="card-text">
+                                Discover talented individuals and
+                                connect with people who share your vision.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 reveal">
+                        <div class="feature-card">
+                            <span class="card-icon">🔒</span>
+                            <h3 class="card-title">Reliable Experience</h3>
+                            <p class="card-text">
+                                Enjoy an organized environment
+                                for managing projects and opportunities.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 reveal">
+                        <div class="feature-card">
+                            <span class="card-icon">🚀</span>
+                            <h3 class="card-title">Grow Your Career</h3>
+                            <p class="card-text">
+                                Showcase your skills, discover new opportunities
+                                and develop your professional career.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- JOIN SECTION -->
+        <section class="section">
+            <div class="container">
+
+                <div class="join-section reveal">
+
+                    <h2 class="section-title">
+                        Ready to Start Your <span class="gradient-text">Journey?</span>
+                    </h2>
+
+                    <p class="hero-description mx-auto">
+                        Join our AI-powered freelancing platform
+                        and discover a world of new opportunities.
+                    </p>
+
+                    <div class="hero-buttons justify-content-center">
+
+                        <a asp-controller="Home" asp-action="Register"
+                           class="main-btn primary-btn">
+                            Join Our Platform →
+                        </a>
+
+                        <a asp-controller="Home" asp-action="About"
+                           class="main-btn secondary-btn">
+                            Learn More
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <div class="container">
+                <div class="footer-text">
+                    <h4 class="gradient-text">AI Projects Freelancing Platform</h4>
+                    <p>
+                        Connecting Ideas, Talent and Technology.
+                    </p>
+                    <p>
+                        © @DateTime.Now.Year AI Projects Freelancing Platform.
+                        All Rights Reserved.
+                    </p>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const revealElements = document.querySelectorAll(".reveal");
+
+        const observer = new IntersectionObserver(function (entries) {
+
+            entries.forEach(function (entry) {
+
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("active");
+                }
+                else {
+                    entry.target.classList.remove("active");
+                }
+
+            });
+
+        }, {
+            threshold: 0.15
+        });
+
+        revealElements.forEach(function (element) {
+            observer.observe(element);
+        });
+
+    });
+</script>

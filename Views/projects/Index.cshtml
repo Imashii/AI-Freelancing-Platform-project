@@ -1,0 +1,473 @@
+﻿@model IEnumerable<AIProjectsFreelancingPlatform.Models.Project>
+@{
+    ViewData["Title"] = "AI Projects";
+
+    
+
+    var projectIcons = new[]
+    {
+        "🤖", "🧠", "👁️", "🎙️", "📊",
+        "🔍", "⭐", "📧", "📄", "📦"
+    };
+
+    var projectColors = new[]
+    {
+        new { Accent = "#51d9ff", Glow = "#00bfff", IconBg = "rgba(0,191,255,0.15)", Button = "linear-gradient(90deg,#087cf0,#36c8ff)" },
+        new { Accent = "#c49aff", Glow = "#9b59ff", IconBg = "rgba(155,89,255,0.15)", Button = "linear-gradient(90deg,#7939d9,#b46bff)" },
+        new { Accent = "#62f5bd", Glow = "#00e6a0", IconBg = "rgba(0,230,160,0.15)", Button = "linear-gradient(90deg,#079b77,#38d9a2)" },
+        new { Accent = "#ffb86b", Glow = "#ff8c42", IconBg = "rgba(255,140,66,0.15)", Button = "linear-gradient(90deg,#ed7b20,#ffb347)" },
+        new { Accent = "#ff91c8", Glow = "#ff4fa3", IconBg = "rgba(255,79,163,0.15)", Button = "linear-gradient(90deg,#d63384,#ff69b4)" },
+        new { Accent = "#77aaff", Glow = "#397bff", IconBg = "rgba(57,123,255,0.15)", Button = "linear-gradient(90deg,#2864d8,#5595ff)" },
+        new { Accent = "#ffe16b", Glow = "#ffc400", IconBg = "rgba(255,196,0,0.15)", Button = "linear-gradient(90deg,#d6a500,#f5d547)" },
+        new { Accent = "#9bff9b", Glow = "#36d936", IconBg = "rgba(54,217,54,0.15)", Button = "linear-gradient(90deg,#269b48,#61d982)" },
+        new { Accent = "#ff9b9b", Glow = "#ff4545", IconBg = "rgba(255,69,69,0.15)", Button = "linear-gradient(90deg,#d93636,#ff7777)" },
+        new { Accent = "#d0a6ff", Glow = "#a855f7", IconBg = "rgba(168,85,247,0.15)", Button = "linear-gradient(90deg,#8338ec,#b47aff)" }
+    };
+}
+
+<style>
+
+    .project-page {
+        min-height: 100vh;
+        padding: 65px 20px;
+        position: relative;
+        overflow: hidden;
+        background: radial-gradient(ellipse at 10% 15%, rgba(0,180,255,0.18), transparent 35%), radial-gradient(ellipse at 90% 40%, rgba(145,70,255,0.18), transparent 35%), radial-gradient(ellipse at 50% 95%, rgba(0,255,190,0.10), transparent 40%), linear-gradient(135deg, #080d25, #111b3d, #17113d);
+        background-size: 200% 200%;
+        animation: projectBackground 15s ease infinite;
+        color: white;
+    }
+
+    @@keyframes projectBackground {
+        0% {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+
+    .project-hero {
+        padding: 65px 25px;
+        border-radius: 25px;
+        text-align: center;
+        margin-bottom: 65px;
+        background: linear-gradient(135deg, rgba(30,75,145,0.85), rgba(91,45,155,0.85), rgba(20,110,150,0.85));
+        border: 1px solid rgba(120,190,255,0.3);
+        box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+    }
+
+        .project-hero h1 {
+            font-size: clamp(35px, 5vw, 55px);
+            font-weight: 850;
+            color: white;
+            margin-bottom: 18px;
+        }
+
+        .project-hero p {
+            color: #e0eaff;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+    .project-small-title {
+        color: #51d9ff;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 4px;
+        margin-bottom: 12px;
+    }
+
+    .project-count {
+        display: inline-block;
+        padding: 11px 25px;
+        margin-top: 20px;
+        border-radius: 30px;
+        color: white;
+        font-weight: 700;
+        background: rgba(255,255,255,0.13);
+        border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    .project-section-heading {
+        text-align: center;
+        margin-bottom: 45px;
+    }
+
+        .project-section-heading h2 {
+            color: white;
+            font-size: 35px;
+            font-weight: 850;
+            margin-bottom: 12px;
+        }
+
+        .project-section-heading p {
+            color: #cbd8ee;
+            font-size: 16px;
+        }
+
+    .project-card {
+        height: 100%;
+        min-height: 420px;
+        border-radius: 23px;
+        overflow: hidden;
+        position: relative;
+        background: linear-gradient(145deg, #172b50, #20204a, #182d48);
+        border: 1px solid rgba(100,190,255,0.25);
+        box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+        transition: all 0.4s ease;
+    }
+
+        .project-card::before {
+            content: "";
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            top: -55px;
+            right: -45px;
+            border-radius: 50%;
+            background: var(--project-glow);
+            filter: blur(75px);
+            opacity: 0.18;
+            transition: opacity 0.4s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-13px);
+            border-color: var(--project-accent);
+            box-shadow: 0 22px 45px rgba(0,0,0,0.4);
+        }
+
+            .project-card:hover::before {
+                opacity: 0.4;
+            }
+
+        .project-card .card-body {
+            padding: 32px 27px;
+            position: relative;
+            z-index: 1;
+        }
+
+    .project-icon {
+        width: 75px;
+        height: 75px;
+        background: var(--project-icon-bg);
+        border: 1px solid var(--project-accent);
+        border-radius: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 36px;
+        margin: 0 auto 25px;
+        transition: all 0.4s ease;
+    }
+
+    .project-card:hover .project-icon {
+        transform: rotate(8deg) scale(1.12);
+    }
+
+    .project-card h5 {
+        color: #ffffff !important;
+        font-size: 21px;
+        font-weight: 800;
+        line-height: 1.5;
+        margin-bottom: 12px;
+    }
+
+    .project-category {
+        color: var(--project-accent) !important;
+        font-size: 13px;
+        font-weight: 750;
+        margin-bottom: 18px;
+    }
+
+    .project-description {
+        color: #e2eaf8 !important;
+        font-size: 15px;
+        line-height: 1.9;
+        min-height: 85px;
+        opacity: 1 !important;
+    }
+
+    .project-skills {
+        display: inline-block;
+        background: var(--project-icon-bg);
+        border: 1px solid rgba(130,190,255,0.25);
+        color: #dceaff !important;
+        padding: 9px 13px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 650;
+        line-height: 1.6;
+    }
+
+    .project-card hr {
+        border-color: rgba(255,255,255,0.2);
+        opacity: 1;
+        margin: 22px 0;
+    }
+
+    .project-budget-label {
+        color: #cbd8ee !important;
+        font-size: 13px;
+        margin-bottom: 8px;
+    }
+
+    .project-budget {
+        color: #62f5bd !important;
+        font-size: 25px;
+        font-weight: 850;
+        margin-bottom: 20px;
+    }
+
+    .project-button {
+        display: inline-block;
+        border: none;
+        border-radius: 30px;
+        padding: 12px;
+        font-size: 14px;
+        font-weight: 750;
+        color: white !important;
+        background: var(--project-button-bg);
+        transition: all 0.3s ease;
+    }
+
+        .project-button:hover {
+            color: white !important;
+            transform: translateY(-3px);
+            filter: brightness(1.2);
+        }
+
+    .project-bottom {
+        margin-top: 65px;
+        padding: 45px 25px;
+        border-radius: 25px;
+        text-align: center;
+        background: linear-gradient(135deg, #172b50, #292052, #163d59);
+        border: 1px solid rgba(100,190,255,0.35);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    }
+
+        .project-bottom h2 {
+            color: #ffffff !important;
+            font-size: 32px;
+            font-weight: 850;
+            margin-bottom: 15px;
+        }
+
+        .project-bottom p {
+            color: #e2eaf8 !important;
+            font-size: 16px;
+        }
+
+        .project-bottom span {
+            color: #55dcff;
+            font-weight: 800;
+        }
+
+    .project-reveal {
+        opacity: 0;
+        transform: translateY(35px);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+        .project-reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    @@media (max-width: 768px) {
+        .project-page {
+            padding: 45px 15px;
+        }
+
+        .project-hero {
+            padding: 45px 20px;
+            margin-bottom: 45px;
+        }
+
+        .project-card {
+            min-height: auto;
+        }
+
+        .project-description {
+            min-height: auto;
+        }
+
+        .project-section-heading h2 {
+            font-size: 29px;
+        }
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+        .project-page {
+            animation: none;
+        }
+
+        .project-reveal {
+            opacity: 1;
+            transform: none;
+            transition: none;
+        }
+    }
+
+    html, body {
+        background: linear-gradient(135deg, #080d27, #111b3d, #21133f) !important;
+        min-height: 100%;
+    }
+
+</style>
+
+<div class="project-page">
+
+    <div class="container">
+
+        <div class="project-hero project-reveal">
+
+            <div class="project-small-title">
+                EXPLORE OPPORTUNITIES
+            </div>
+
+            <h1>Discover Exciting AI Projects</h1>
+
+            <p>
+                Find interesting AI projects and work with talented professionals.
+                Explore opportunities and bring innovative ideas to life.
+            </p>
+
+            <div class="project-count">
+                🚀 Explore @Model.Count() AI Projects
+            </div>
+
+        </div>
+
+        <div class="project-section-heading project-reveal">
+
+            <div class="project-small-title">
+                AVAILABLE OPPORTUNITIES
+            </div>
+
+            <h2>Explore Our Projects</h2>
+
+            <p>
+                Discover exciting opportunities and find your next project.
+            </p>
+
+        </div>
+
+        <div class="row">
+
+            @{
+                var index = 0;
+            }
+
+            @foreach (var project in Model)
+            {
+                var icon = projectIcons[index % projectIcons.Length];
+                var color = projectColors[index % projectColors.Length];
+
+                <div class="col-lg-4 col-md-6 mb-4 project-reveal">
+
+                    <div class="card project-card"
+                         style="--project-accent:@color.Accent; --project-glow:@color.Glow; --project-icon-bg:@color.IconBg; --project-button-bg:@color.Button;">
+
+                        <div class="card-body text-center">
+
+                            <div class="project-icon">
+                                @icon
+                            </div>
+
+                            <h5>Project #@project.ProjectId</h5>
+
+                            <p class="project-category">
+                                @(project.Category?.CategoryName ?? "Uncategorized")
+                            </p>
+
+                            <p class="project-description">
+                                @(project.Description ?? "No description available.")
+                            </p>
+
+                            <div class="mb-3">
+                                <span class="project-skills">
+                                    @(project.PaymentType ?? "Payment type not specified")
+                                </span>
+                            </div>
+
+                            <hr />
+
+                            <p class="project-budget-label">
+                                Project Budget
+                            </p>
+
+                            <div class="project-budget">
+                                @(project.Budget.HasValue
+                                    ? project.Budget.Value.ToString("N2")
+                                    : "Negotiable")
+                            </div>
+
+                            <a asp-controller="Home"
+                               asp-action="ProjectDetails"
+                               asp-route-id="@project.ProjectId"
+                               class="btn project-button w-100">
+                                View Details →
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                index++;
+            }
+
+        </div>
+
+        <div class="project-bottom project-reveal">
+
+            <h2>Have a Project Idea?</h2>
+
+            <p>
+                Turn your creative ideas into
+                <span>amazing AI solutions.</span>
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const elements = document.querySelectorAll(".project-reveal");
+
+        const observer = new IntersectionObserver(function (entries) {
+
+            entries.forEach(function (entry) {
+
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show");
+                }
+                else {
+                    entry.target.classList.remove("show");
+                }
+
+            });
+
+        }, {
+            threshold: 0.12
+        });
+
+        elements.forEach(function (element) {
+            observer.observe(element);
+        });
+
+    });
+</script>

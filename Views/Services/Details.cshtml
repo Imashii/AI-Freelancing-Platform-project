@@ -1,0 +1,173 @@
+﻿@{
+    ViewData["Title"] = "Service Details";
+}
+
+<style>
+    .service-details-page {
+        min-height: 100vh;
+        padding: 80px 20px;
+        background: radial-gradient(circle at 10% 10%, rgba(0, 180, 255, 0.18), transparent 35%), radial-gradient(circle at 90% 80%, rgba(150, 50, 255, 0.2), transparent 35%), linear-gradient(135deg, #080b20, #111638, #170d35);
+        color: white;
+    }
+
+    .details-card {
+        max-width: 850px;
+        margin: auto;
+        padding: 45px;
+        border-radius: 25px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(120, 150, 255, 0.3);
+        box-shadow: 0 0 35px rgba(90, 80, 255, 0.2);
+        backdrop-filter: blur(15px);
+    }
+
+    .service-label {
+        display: inline-block;
+        padding: 9px 18px;
+        border-radius: 30px;
+        background: linear-gradient(90deg, #00c6ff, #7b2ff7);
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .details-title {
+        font-size: 38px;
+        font-weight: 800;
+        margin-bottom: 25px;
+        background: linear-gradient(90deg, #00d4ff, #b76cff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .details-description {
+        font-size: 18px;
+        line-height: 1.8;
+        color: #e0e5ff;
+        margin-bottom: 35px;
+    }
+
+    .info-section {
+        margin-top: 30px;
+        padding: 25px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+        .info-section h3 {
+            color: #00d4ff;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+    .skill-tag {
+        display: inline-block;
+        padding: 10px 17px;
+        margin: 5px;
+        border-radius: 25px;
+        background: rgba(0, 190, 255, 0.15);
+        border: 1px solid rgba(0, 200, 255, 0.4);
+        color: #ffffff;
+        font-size: 14px;
+    }
+
+    .price {
+        font-size: 32px;
+        font-weight: bold;
+        color: #52e0ff;
+    }
+
+    .details-button {
+        display: inline-block;
+        padding: 13px 28px;
+        margin-top: 30px;
+        margin-right: 10px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: bold;
+        color: white;
+        background: linear-gradient(90deg, #007cf0, #7928ca);
+        transition: 0.3s;
+    }
+
+        .details-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 20px rgba(0, 190, 255, 0.5);
+            color: white;
+        }
+
+    .back-button {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    @@media (max-width: 600px) {
+        .details-card {
+            padding: 25px;
+        }
+
+        .details-title {
+            font-size: 29px;
+        }
+    }
+</style>
+
+<div class="service-details-page">
+
+    <div class="details-card">
+
+        <span class="service-label">AI SERVICE DETAILS</span>
+
+        <h1 class="details-title">
+            @ViewBag.ServiceName
+        </h1>
+
+        <p class="details-description">
+            @ViewBag.Description
+        </p>
+
+        <div class="info-section">
+
+            <h3>Required Skills</h3>
+
+            @foreach (var skill in ((string)ViewBag.Skills).Split('•'))
+            {
+                <span class="skill-tag">@skill.Trim()</span>
+            }
+
+        </div>
+
+        <div class="info-section">
+
+            <h3>Starting Price</h3>
+
+            <div class="price">
+                @ViewBag.Price
+            </div>
+
+            <p class="text-light mt-2">
+                Final price may depend on project requirements.
+            </p>
+
+        </div>
+
+        <div class="text-center">
+
+            <a asp-controller="Home"
+               asp-action="Contact"
+               class="details-button">
+                Contact Us →
+            </a>
+
+            <a asp-controller="Home"
+               asp-action="Services"
+               class="details-button back-button">
+                ← Back to Services
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

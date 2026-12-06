@@ -1,0 +1,51 @@
+﻿@model IEnumerable<AIProjectsFreelancingPlatform.Models.Payment>
+
+@{
+    ViewData["Title"] = "Payments";
+}
+
+<div class="container mt-5">
+    <h2>Payment Management</h2>
+
+    <table class="table table-bordered table-striped mt-4">
+        <thead>
+            <tr>
+                <th>Payment ID</th>
+                <th>Milestone ID</th>
+                <th>Description</th>
+                <th>Amount</th>
+                <th>Payment Method</th>
+                <th>Transaction Reference</th>
+                <th>Payment Status</th>
+                <th>Payment Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var payment in Model)
+                {
+                    <tr>
+                        <td>@payment.PaymentId</td>
+                        <td>@payment.MilestoneId</td>
+                        <td>@payment.Milestone?.Description</td>
+                        <td>@payment.Amount</td>
+                        <td>@payment.PaymentMethod</td>
+                        <td>@payment.TransactionReference</td>
+                        <td>@payment.PaymentStatus</td>
+                        <td>@payment.PaymentDate?.ToString("yyyy-MM-dd")</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="8" class="text-center">
+                        No payment records available.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

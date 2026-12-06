@@ -1,0 +1,353 @@
+﻿@model AIProjectsFreelancingPlatform.Models.Project
+@{
+    ViewData["Title"] = "Project Details";
+}
+
+<style>
+    html, body {
+        margin: 0;
+        min-height: 100%;
+        background: #080d25 !important;
+        color: white;
+    }
+
+    .details-page {
+        min-height: 100vh;
+        padding: 70px 20px;
+        background: linear-gradient(135deg, #080d25, #171044, #071c38, #180d38);
+        background-size: 300% 300%;
+        animation: backgroundMove 12s ease infinite;
+        color: white;
+    }
+
+    @@keyframes backgroundMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .details-heading {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .details-heading h1 {
+        font-size: 42px;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 12px;
+    }
+
+    .details-heading span {
+        background: linear-gradient(90deg, #00dbff, #a855f7);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .details-heading p {
+        color: #c5c8e5;
+        font-size: 17px;
+    }
+
+    .details-card {
+        max-width: 950px;
+        margin: auto;
+        padding: 40px;
+        border-radius: 25px;
+        background: linear-gradient(145deg, rgba(28, 36, 80, 0.96), rgba(36, 20, 76, 0.96));
+        border: 1px solid rgba(126, 116, 255, 0.4);
+        box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35), 0 0 25px rgba(112, 75, 255, 0.12);
+        animation: cardGlow 4s ease-in-out infinite alternate;
+    }
+
+    @@keyframes cardGlow {
+        from {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3), 0 0 15px rgba(0, 219, 255, 0.12);
+        }
+        to {
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4), 0 0 30px rgba(168, 85, 247, 0.25);
+        }
+    }
+
+    .project-label {
+        display: inline-block;
+        padding: 8px 17px;
+        border-radius: 30px;
+        background: rgba(0, 219, 255, 0.12);
+        color: #45dcff;
+        border: 1px solid rgba(0, 219, 255, 0.3);
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 18px;
+    }
+
+    .project-title {
+        color: white;
+        font-size: 30px;
+        font-weight: 750;
+        margin-bottom: 15px;
+    }
+
+    .project-intro {
+        color: #d0d3ee;
+        font-size: 16px;
+        line-height: 1.8;
+        margin-bottom: 30px;
+    }
+
+    .detail-section {
+        padding: 23px;
+        margin-bottom: 20px;
+        border-radius: 17px;
+        background: rgba(9, 15, 43, 0.65);
+        border: 1px solid rgba(130, 120, 255, 0.2);
+        transition: 0.3s ease;
+    }
+
+    .detail-section:hover {
+        transform: translateY(-4px);
+        border-color: #00cfff;
+        box-shadow: 0 8px 22px rgba(0, 207, 255, 0.1);
+    }
+
+    .detail-section h4 {
+        color: #48dfff;
+        font-size: 19px;
+        font-weight: 700;
+        margin-bottom: 13px;
+    }
+
+    .detail-section p {
+        color: #e0e3f5;
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+    .skill-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+    }
+
+    .skill-list li {
+        padding: 9px 16px;
+        border-radius: 25px;
+        background: rgba(139, 92, 246, 0.18);
+        color: #d9c5ff;
+        border: 1px solid rgba(168, 85, 247, 0.35);
+        font-size: 14px;
+    }
+
+    .budget-amount {
+        font-size: 30px;
+        font-weight: 800;
+        color: #4ade80;
+    }
+
+    .details-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    .apply-button {
+        padding: 13px 30px;
+        border: none;
+        border-radius: 30px;
+        color: white;
+        font-weight: 700;
+        background: linear-gradient(90deg, #087cf5, #9333ea);
+        transition: 0.3s ease;
+    }
+
+    .apply-button:hover {
+        color: white;
+        transform: translateY(-4px);
+        box-shadow: 0 8px 25px rgba(147, 51, 234, 0.4);
+    }
+
+    .back-button {
+        padding: 13px 30px;
+        border: 1px solid #7773d9;
+        border-radius: 30px;
+        color: #d8d7ff;
+        text-decoration: none;
+        transition: 0.3s ease;
+    }
+
+    .back-button:hover {
+        background: rgba(112, 95, 255, 0.18);
+        color: white;
+        border-color: #00d9ff;
+    }
+
+    .reveal {
+        opacity: 0;
+        transform: translateY(25px);
+        transition: all 0.8s ease;
+    }
+
+    .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    @@media (max-width: 768px) {
+        .details-page {
+            padding: 45px 15px;
+        }
+
+        .details-heading h1 {
+            font-size: 32px;
+        }
+
+        .details-card {
+            padding: 25px 20px;
+        }
+
+        .project-title {
+            font-size: 25px;
+        }
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+        .details-page,
+        .details-card {
+            animation: none;
+        }
+
+        .reveal {
+            opacity: 1;
+            transform: none;
+            transition: none;
+        }
+    }
+</style>
+
+<div class="details-page">
+    @if (TempData["ProposalSuccess"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show"
+             role="alert"
+             style="max-width: 950px; margin: 0 auto 25px auto;">
+        
+            <strong>Success!</strong>
+            @TempData["ProposalSuccess"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Close">
+            </button>
+        </div>
+    }
+
+    <div class="container">
+
+        <div class="details-heading reveal">
+            <h1>Project <span>Details</span></h1>
+            <p>Explore project information and discover your next opportunity.</p>
+        </div>
+
+        <div class="details-card reveal">
+
+            <span class="project-label">
+                @(Model.Category?.CategoryName ?? "Uncategorized")
+            </span>
+
+            <h2 class="project-title">
+                Project #@Model.ProjectId
+            </h2>
+
+            <p class="project-intro">
+                Explore the project requirements, budget and deadline
+                before applying.
+            </p>
+
+            <div class="detail-section">
+                <h4>📋 Project Description</h4>
+                <p>
+                    @(Model.Description ?? "No description available.")
+                </p>
+            </div>
+
+            <div class="detail-section">
+                <h4>💳 Payment Information</h4>
+                <p>
+                    @(Model.PaymentType ?? "Not specified")
+                </p>
+            </div>
+
+            <div class="detail-section">
+                <h4>📌 Project Status</h4>
+                <p>
+                    @(Model.Status ?? "Not specified")
+                </p>
+            </div>
+
+            <div class="detail-section">
+                <h4>📅 Project Deadline</h4>
+                <p>
+                    @(Model.Deadline.HasValue
+                        ? Model.Deadline.Value.ToString("dd MMMM yyyy")
+                        : "Not specified")
+                </p>
+            </div>
+
+            <div class="detail-section">
+                <h4>💰 Project Budget</h4>
+                <p class="budget-amount">
+                    @(Model.Budget.HasValue
+                        ? Model.Budget.Value.ToString("N2")
+                        : "Negotiable")
+                </p>
+            </div>
+
+            <div class="details-actions">
+
+                <a asp-controller="Home"
+                   asp-action="ApplyForProject"
+                   asp-route-id="@Model.ProjectId"
+                   class="btn apply-button">
+                    Apply for Project →
+                </a>
+
+                <a asp-controller="Home"
+                   asp-action="Projects"
+                   class="back-button">
+                    ← Back to Projects
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const revealElements = document.querySelectorAll(".reveal");
+
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("active");
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        revealElements.forEach(function (element) {
+            observer.observe(element);
+        });
+
+    });
+</script>

@@ -1,0 +1,54 @@
+﻿@model IEnumerable<AIProjectsFreelancingPlatform.Models.Review>
+
+@{
+    ViewData["Title"] = "Reviews";
+}
+
+<div class="container mt-5">
+    <h2>Rating & Reviews</h2>
+
+    <table class="table table-bordered table-striped mt-4">
+        <thead>
+            <tr>
+                <th>Review ID</th>
+                <th>Contract ID</th>
+                <th>Rating</th>
+                <th>Comment</th>
+                <th>Created Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var review in Model)
+                {
+                    <tr>
+                        <td>@review.ReviewId</td>
+                        <td>@review.ContractId</td>
+                        <td>
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                if (i <= review.Rating)
+                                {
+                                    <span style="color: gold;">★</span>
+                                }
+                                else
+                                {
+                                    <span style="color: lightgray;">★</span>
+                                }
+                            }
+                        </td>
+                        <td>@review.Comment</td>
+                        <td>@review.CreatedAt?.ToString("yyyy-MM-dd")</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5" class="text-center">No reviews available.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

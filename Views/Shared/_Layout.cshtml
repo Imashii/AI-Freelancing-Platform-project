@@ -1,0 +1,517 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - AIProjectsFreelancingPlatform</title>
+
+    <script type="importmap"></script>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/AIProjectsFreelancingPlatform.styles.css" asp-append-version="true" />
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #080d25;
+            color: white;
+        }
+
+        /* NAVBAR */
+
+        .main-navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+            background: rgba(8, 13, 37, 0.96);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(125, 105, 255, 0.3);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar-container {
+            max-width: 1500px;
+            padding-left: 25px;
+            padding-right: 25px;
+        }
+
+        /* LOGO */
+
+        .navbar-brand {
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            background: linear-gradient(90deg, #00e5ff, #c084fc, #ff70c5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: 0.3s ease;
+        }
+
+            .navbar-brand:hover {
+                transform: scale(1.04);
+                filter: brightness(1.2);
+            }
+
+        .logo-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            margin-right: 9px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #087cf5, #9333ea);
+            color: white;
+            font-size: 19px;
+            -webkit-text-fill-color: white;
+            box-shadow: 0 0 18px rgba(147, 51, 234, 0.4);
+        }
+
+        /* NAVIGATION BUTTONS */
+
+        .navbar-nav {
+            gap: 7px;
+            margin-left: 25px;
+            align-items: center;
+        }
+
+        .main-navbar .nav-link {
+            display: inline-block;
+            padding: 11px 16px !important;
+            margin: 2px;
+            color: #ffffff !important;
+            font-size: 15px;
+            font-weight: 750;
+            letter-spacing: 0.3px;
+            border: 1px solid rgba(125, 105, 255, 0.45);
+            border-radius: 25px;
+            background: linear-gradient(135deg, rgba(35, 49, 100, 0.95), rgba(67, 35, 110, 0.95));
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+            .main-navbar .nav-link:hover {
+                color: white !important;
+                background: linear-gradient(90deg, #087cf5, #9333ea);
+                border-color: #00dbff;
+                transform: translateY(-3px);
+                box-shadow: 0 5px 18px rgba(147, 51, 234, 0.4);
+            }
+
+            .main-navbar .nav-link.active {
+                color: white !important;
+                background: linear-gradient(90deg, #087cf5, #9333ea);
+                border-color: #00dbff;
+                box-shadow: 0 4px 15px rgba(0, 219, 255, 0.3);
+            }
+
+                .main-navbar .nav-link.active::after {
+                    display: none;
+                }
+
+        /* LOGIN BUTTON */
+
+        .login-button {
+            display: inline-block;
+            padding: 11px 23px;
+            border: 1px solid #7773d9;
+            border-radius: 25px;
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            background: linear-gradient(135deg, rgba(35, 49, 100, 0.95), rgba(67, 35, 110, 0.95));
+            transition: 0.3s ease;
+            white-space: nowrap;
+        }
+
+            .login-button:hover {
+                color: white;
+                border-color: #00dbff;
+                background: linear-gradient(90deg, #087cf5, #9333ea);
+                transform: translateY(-3px);
+                box-shadow: 0 5px 18px rgba(147, 51, 234, 0.4);
+            }
+
+        /* REGISTER BUTTON */
+
+        .register-button {
+            display: inline-block;
+            padding: 11px 23px;
+            border: 1px solid transparent;
+            border-radius: 25px;
+            background: linear-gradient(90deg, #087cf5, #9333ea);
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            transition: 0.3s ease;
+            box-shadow: 0 4px 15px rgba(147, 51, 234, 0.3);
+            white-space: nowrap;
+        }
+        /* LOGOUT BUTTON */
+
+        .logout-button {
+            display: inline-block;
+            padding: 11px 23px;
+            border: 1px solid #ff6b81;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #9f1239, #e11d48);
+            color: white;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.3s ease;
+            white-space: nowrap;
+        }
+
+            .logout-button:hover {
+                color: white;
+                background: linear-gradient(90deg, #e11d48, #fb7185);
+                transform: translateY(-3px);
+                box-shadow: 0 5px 18px rgba(225, 29, 72, 0.4);
+            }
+
+            .register-button:hover {
+                color: white;
+                transform: translateY(-3px);
+                box-shadow: 0 7px 22px rgba(147, 51, 234, 0.5);
+            }
+
+        /* MOBILE MENU BUTTON */
+
+        .custom-toggler {
+            border: 1px solid rgba(0, 219, 255, 0.6);
+            border-radius: 10px;
+            padding: 7px 10px;
+            box-shadow: none !important;
+        }
+
+            .custom-toggler span {
+                display: block;
+                width: 23px;
+                height: 2px;
+                margin: 5px 0;
+                border-radius: 5px;
+                background: #45dcff;
+            }
+
+        /* MAIN CONTENT */
+
+        main {
+            min-height: 75vh;
+        }
+
+        /* FOOTER */
+
+        .main-footer {
+            padding: 25px 0;
+            background: #070b20;
+            border-top: 1px solid rgba(125, 105, 255, 0.25);
+            color: #aeb7d8;
+        }
+
+            .main-footer a {
+                color: #45dcff;
+                text-decoration: none;
+                transition: 0.3s ease;
+            }
+
+                .main-footer a:hover {
+                    color: #c084fc;
+                }
+
+        /* TABLET AND MOBILE RESPONSIVE */
+
+        @@media (max-width: 1199px) {
+            .navbar-container {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+            .navbar-nav {
+                gap: 5px;
+                margin-left: 12px;
+            }
+
+            .main-navbar .nav-link {
+                padding: 10px 12px !important;
+                font-size: 14px;
+            }
+        }
+
+        @@media (max-width: 991px) {
+            .navbar-nav {
+                align-items: stretch;
+                margin-left: 0;
+                margin-top: 18px;
+                gap: 8px;
+            }
+
+            .main-navbar .nav-link {
+                display: block;
+                width: 100%;
+                padding: 12px 17px !important;
+                text-align: left;
+                font-size: 16px;
+            }
+
+            .navbar-actions {
+                margin-top: 18px;
+                padding-bottom: 12px;
+            }
+
+                .navbar-actions a {
+                    text-align: center;
+                }
+        }
+
+        @@media (max-width: 576px) {
+            .navbar-brand {
+                font-size: 20px;
+            }
+
+            .logo-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 16px;
+            }
+
+            .navbar-container {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <nav class="navbar navbar-expand-lg main-navbar">
+
+            <div class="container-fluid navbar-container">
+
+                <!-- LOGO -->
+
+                <a class="navbar-brand d-flex align-items-center"
+                   asp-controller="Home"
+                   asp-action="Index">
+
+                    <span class="logo-icon">AI</span>
+
+                    AI Projects
+
+                </a>
+
+                <!-- MOBILE MENU BUTTON -->
+
+                <button class="navbar-toggler custom-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </button>
+
+                <!-- NAVIGATION LINKS -->
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+
+                    <ul class="navbar-nav flex-grow-1">
+
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")"
+                               asp-controller="Home"
+                               asp-action="Index">
+                                Home
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Projects" ? "active" : "")"
+                               asp-controller="Home"
+                               asp-action="Projects">
+                                Projects
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Services" ? "active" : "")"
+                               asp-controller="Home"
+                               asp-action="Services">
+                                Services
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Freelancers" || ViewContext.RouteData.Values["action"]?.ToString() == "FreelancerProfile" ? "active" : "")"
+                               asp-controller="Home"
+                               asp-action="Freelancers">
+                                Freelancers
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "About" ? "active" : "")"
+                               asp-controller="Home"
+                               asp-action="About">
+                                About Us
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Contact" ? "active" : "")"
+                               asp-controller="Home"
+                               asp-action="Contact">
+                                Contact
+                            </a>
+                        </li>
+
+                        <!-- CLIENT DASHBOARD -->
+                        <!-- DASHBOARD - SHOW ACCORDING TO USER ROLE -->
+                        <!-- DASHBOARD AND NOTIFICATIONS -->
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            if (User.IsInRole("Client"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       asp-controller="Client"
+                                       asp-action="Index">
+                                        Client Dashboard
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       asp-controller="Notification"
+                                       asp-action="Index">
+                                        Notifications
+                                    </a>
+                                </li>
+                            }
+                            else if (User.IsInRole("Freelancer"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       asp-controller="Freelancer"
+                                       asp-action="Index">
+                                        Freelancer Dashboard
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       asp-controller="Notification"
+                                       asp-action="Index">
+                                        Notifications
+                                    </a>
+                                </li>
+                            }
+                        }
+
+                    <!-- LOGIN AND REGISTER -->
+                    <!-- USER AUTHENTICATION BUTTONS -->
+
+                    <div class="d-flex align-items-center gap-2 navbar-actions">
+
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <span style="color: #45dcff !important;
+                                font-weight: 800;
+                                font-size: 15px;
+                                margin-right: 10px;
+                                white-space: nowrap;">
+
+                                Hi, @(User.Identity?.Name ?? "User")
+
+                            </span>
+
+                            <form asp-controller="Home"
+                                  asp-action="Logout"
+                                  method="post">
+
+                                <button type="submit" class="logout-button">
+                                    Logout
+                                </button>
+
+                            </form>
+                        }
+                        else
+                        {
+                            <a asp-controller="Home"
+                               asp-action="Login"
+                               class="login-button">
+                                Login
+                            </a>
+
+                            <a asp-controller="Home"
+                               asp-action="Register"
+                               class="register-button">
+                                Register →
+                            </a>
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <main role="main">
+
+        @RenderBody()
+
+    </main>
+
+    <footer class="main-footer">
+
+        <div class="container text-center">
+
+            <p class="mb-1">
+                &copy; 2026 - AIProjectsFreelancingPlatform
+            </p>
+
+            <a asp-controller="Home"
+               asp-action="Privacy">
+                Privacy Policy
+            </a>
+
+        </div>
+
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>
