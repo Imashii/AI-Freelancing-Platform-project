@@ -1,0 +1,372 @@
+﻿@model AIProjectsFreelancingPlatform.ViewModels.FreelancerProfileViewModel
+
+@{
+    ViewData["Title"] = "Edit Freelancer Profile";
+}
+
+<div class="edit-profile-container">
+
+
+<div class="page-header">
+    <h1>Edit Your Profile</h1>
+    <p>Update your professional information and showcase your skills.</p>
+</div>
+
+<div class="profile-form-card">
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="success-message">
+            <div class="success-icon">✓</div>
+            <h2>Profile Updated Successfully!</h2>
+            <p>Your profile information has been saved successfully.</p>
+
+            <a asp-controller="Freelancer"
+               asp-action="Index"
+               class="back-btn">
+                Back to Dashboard
+            </a>
+        </div>
+    }
+    else
+    {
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="profile-heading">
+            <div class="profile-avatar">
+                @(string.IsNullOrEmpty(Model.FirstName) ? "F" : Model.FirstName.Substring(0, 1).ToUpper())
+            </div>
+
+            <div>
+                <h3>Freelancer Information</h3>
+                <p>Keep your profile updated to attract more clients.</p>
+            </div>
+        </div>
+
+        <form asp-controller="Freelancer"
+              asp-action="EditProfile"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label asp-for="FirstName">First Name</label>
+                    <input asp-for="FirstName" class="form-control" placeholder="Enter first name" />
+                    <span asp-validation-for="FirstName" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="LastName">Last Name</label>
+                    <input asp-for="LastName" class="form-control" placeholder="Enter last name" />
+                    <span asp-validation-for="LastName" class="text-danger"></span>
+                </div>
+
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label asp-for="Email">Email Address</label>
+                    <input asp-for="Email" type="email" class="form-control" placeholder="Enter email address" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="PhoneNumber">Phone Number</label>
+                    <input asp-for="PhoneNumber" class="form-control" placeholder="Enter phone number" />
+                </div>
+
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label asp-for="ProfessionalTitle">Professional Role</label>
+                    <input asp-for="ProfessionalTitle" class="form-control" placeholder="Example: AI Developer" />
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="ExperienceLevel">Years of Experience</label>
+                    <select asp-for="ExperienceLevel" class="form-select">
+                        <option value="">Select experience</option>
+                        <option value="Less than 1 Year">Less than 1 Year</option>
+                        <option value="1 Year">1 Year</option>
+                        <option value="2 Years">2 Years</option>
+                        <option value="3 Years">3 Years</option>
+                        <option value="4 Years">4 Years</option>
+                        <option value="5 Years">5 Years</option>
+                        <option value="More than 5 Years">More than 5 Years</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label asp-for="HourlyRate">Hourly Rate (Rs.)</label>
+                    <input asp-for="HourlyRate" type="number" class="form-control" placeholder="Enter hourly rate" min="0" />
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Location">Location</label>
+                    <input asp-for="Location" class="form-control" placeholder="Enter your location" />
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Skills">Skills</label>
+                <input asp-for="Skills"
+                       class="form-control"
+                       placeholder="Example: C#, Python, SQL, Machine Learning" />
+                <small class="help-text">Separate multiple skills using commas.</small>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="PortfolioUrl">Portfolio URL</label>
+                <input asp-for="PortfolioUrl"
+                       class="form-control"
+                       placeholder="https://yourportfolio.com" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Biography">Professional Description</label>
+                <textarea asp-for="Biography"
+                          class="form-control"
+                          rows="5"
+                          placeholder="Write about your experience and services..."></textarea>
+            </div>
+
+            <div class="form-buttons">
+
+                <a asp-controller="Freelancer"
+                   asp-action="Index"
+                   class="cancel-btn">
+                    Cancel
+                </a>
+
+                <button type="submit" class="save-btn">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+    }
+
+</div>
+
+
+
+</div>
+
+        \<style>
+        .edit-profile-container {
+        max-width: 1000px;
+        margin: 45px auto;
+        padding: 20px;
+        color: white;
+        }
+
+        .page-header {
+        margin-bottom: 30px;
+        }
+
+        .page-header h1 {
+        font-size: 32px;
+        font-weight: 700;
+        color: white;
+        }
+
+        .page-header p {
+        color: #c4c9e8;
+        }
+
+        .profile-form-card {
+        background: rgba(255,255,255,0.07);
+        border: 1px solid rgba(255,255,255,0.13);
+        border-radius: 18px;
+        padding: 35px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        }
+
+        .profile-heading {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 35px;
+        padding-bottom: 25px;
+        border-bottom: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .profile-avatar {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, #6366f1, #9333ea);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        font-weight: bold;
+        }
+
+        .profile-heading h3 {
+        font-weight: 700;
+        color: white;
+        }
+
+        .profile-heading p {
+        color: #c4c9e8;
+        margin-bottom: 0;
+        }
+
+        .form-row {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+        }
+
+        .form-group {
+        margin-bottom: 23px;
+        }
+
+        .form-group label {
+        display: block;
+        color: #e0e7ff;
+        font-weight: 600;
+        margin-bottom: 9px;
+        }
+
+        .form-control, .form-select {
+        background: rgba(255,255,255,0.09);
+        border: 1px solid rgba(255,255,255,0.18);
+        color: white;
+        padding: 12px 14px;
+        border-radius: 9px;
+        }
+
+        .form-control\:focus, .form-select\:focus {
+        background: rgba(255,255,255,0.12);
+        color: white;
+        border-color: #8b5cf6;
+        box-shadow: 0 0 0 3px rgba(139,92,246,0.2);
+        }
+
+        .form-control::placeholder {
+        color: #a5b4d4;
+        }
+
+        .form-select option {
+        background: #151b3d;
+        color: white;
+        }
+
+        .help-text {
+        color: #c4c9e8;
+        }
+
+        .form-buttons {
+        display: flex;
+        justify-content: flex-end;
+        gap: 15px;
+        margin-top: 15px;
+        padding-top: 25px;
+        border-top: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .cancel-btn, .save-btn, .back-btn {
+        padding: 12px 25px;
+        border-radius: 9px;
+        font-weight: 600;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        }
+
+        .cancel-btn {
+        background: rgba(255,255,255,0.12);
+        color: white;
+        }
+
+        .cancel-btn\:hover {
+        background: rgba(255,255,255,0.2);
+        color: white;
+        }
+
+        .save-btn, .back-btn {
+        background: linear-gradient(135deg, #6366f1, #9333ea);
+        color: white;
+        }
+
+        .save-btn\:hover, .back-btn\:hover {
+        opacity: 0.9;
+        color: white;
+        }
+
+        .success-message {
+        text-align: center;
+        padding: 60px 20px;
+        }
+
+        .success-icon {
+        width: 80px;
+        height: 80px;
+        background: rgba(74, 222, 128, 0.15);
+        border: 2px solid #4ade80;
+        color: #4ade80;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 45px;
+        margin: 0 auto 25px;
+        }
+
+        .success-message h2 {
+        color: #4ade80;
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        }
+
+        .success-message p {
+        color: #c4c9e8;
+        margin-bottom: 30px;
+        }
+
+        .back-btn {
+        display: inline-block;
+        }
+
+        @@media (max-width: 768px) {
+        .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+        }
+
+        .profile-form-card {
+        padding: 22px;
+        }
+
+        .page-header h1 {
+        font-size: 26px;
+        }
+        }
+
+        @@media (max-width: 480px) {
+        .form-buttons {
+        flex-direction: column;
+        }
+
+        .cancel-btn, .save-btn {
+        text-align: center;
+        width: 100%;
+        }
+        }
+
+        </style>
+
